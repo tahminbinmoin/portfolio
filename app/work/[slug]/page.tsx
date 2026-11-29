@@ -1,0 +1,78 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import Nav from "@/components/Nav";
+import { Footer } from "@/components/Sections";
+import { allProjects, slideSrc } from "@/content/work";
+import Viewer from "@/components/Viewer";
+
+export function generateStaticParams() {
+  return allProjects.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const p = allProjects.find((x) => x.slug === slug);
+  if (!p) return {};
+  return {
+    title: p.title,
+    description: p.summary,
+    openGraph: { title: p.title, description: p.summary, images: [slideSrc(p.category.id, p, 1)] },
+  };
+}
+
+export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const idx = allProjects.findIndex((x) => x.slug === slug);
+  if (idx < 0) notFound();
+  const p = allProjects[idx];
+  const next = allProjects[(idx + 1) % allProjects.length];
+  const prev = allProjects[(idx - 1 + allProjects.length) % allProjects.length];
+  const slides = Array.from({ length: p.slides }, (_, i) => slideSrc(p.category.id, p, i + 1));
+
+  return (
+    <>
+      <Nav />
+      <main className="project wrap">
+        <Link href="/#work" className="back">← All work</Link>
+        <div className="proj-head">
+          <div>
+            <div className="sec-tag">{p.category.title} · {p.type}</div>
+            <h1 className="display proj-title">{p.title}</h1>
+            <p className="lead">{p.summary}</p>
+            {p.notes && (
+              <ul className="proj-notes">{p.notes.map((n) => <li key={n}>{n}</li>)}</ul>
+            )}
+            <div className="proj-actions">
+              {p.link && <a className="btn-ember" href={p.link.href} target="_blank" rel="noreferrer"><span className="dot" />{p.link.label}</a>}
+              {p.category.pdf && <a className="btn-ghost" href={p.category.pdf} target="_blank" rel="noreferrer">Download the full {p.category.title.toLowerCase()} PDF ↗</a>}
+            </div>
+          </div>
+          <div className="proj-meta">
+            <div><span className="mono-label">Slides</span><b>{p.slides}</b></div>
+            <div><span className="mono-label">Format</span><b>{(p.ratio ?? "4 / 5").replace(" / ", ":")}</b></div>
+            <div><span className="mono-label">Category</span><b>{p.category.short}</b></div>
+          </div>
+        </div>
+
+        <Viewer slides={slides} title={p.title} ratio={p.ratio ?? "4 / 5"} />
+
+        <div className="all-slides">
+          {slides.map((s, i) => (
+            <div key={s} className="slide-tile" style={{ aspectRatio: p.ratio ?? "4 / 5" }}>
+              <Image src={s} alt={`${p.title} — slide ${i + 1}`} fill sizes="(max-width: 700px) 50vw, 25vw" />
+              <span className="slide-n">{String(i + 1).padStart(2, "0")}</span>
+            </div>
+          ))}
+        </div>
+
+        <div className="pn">
+          <Link href={`/work/${prev.slug}`} className="pn-item"><span className="mono-label">← Previous</span><b>{prev.title}</b></Link>
+          <Link href={`/work/${next.slug}`} className="pn-item right"><span className="mono-label">Next →</span><b>{next.title}</b></Link>
+        </div>
+      </main>
+      <Footer />
+    </>
+  );
+}
