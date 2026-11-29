@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   authors: [{ name: site.name }],
 };
 
-export const viewport: Viewport = { themeColor: "#0A0907" };
+export const viewport: Viewport = { themeColor: "#0B0914" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
