@@ -87,7 +87,7 @@ export function Contact() {
       <div className="contact-glow" />
       <div className="wrap contact-inner">
         <div className="sec-tag center">Contact</div>
-        <h2 className="mega"><span>Let&apos;s make</span><span className="ember-grad">it work.</span></h2>
+        <h2 className="mega"><span>Let’s make</span><span className="ember-grad">it work.</span></h2>
         <p className="contact-sub">Hiring for design, video or content? I&apos;d love to hear what you&apos;re building.</p>
         <div className="contact-cta">
           {site.email ? (
@@ -111,7 +111,7 @@ export function Contact() {
 export function Footer() {
   return (
     <footer className="footer wrap">
-      <span className="brand">{site.shortName}<span>.</span></span>
+      <span className="brand">The <span>M</span> Studio</span>
       <span className="foot-mid">Design · Video · Content — made in {site.location.split(",")[0]}</span>
       <span className="foot-copy">© {new Date().getFullYear()} {site.name}</span>
     </footer>

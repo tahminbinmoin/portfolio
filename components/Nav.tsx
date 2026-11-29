@@ -40,7 +40,7 @@ export default function Nav() {
     <header className="nav">
       <div className="nav-inner">
         <div className="nav-left">
-          <Link href="/" className="brand">{site.shortName}<span>.</span></Link>
+          <Link href="/" className="brand">The <span>M</span> Studio</Link>
           <span className="clock" title={`Local time in ${site.location}`}>
             <span className="rec" /> DHK {time}
           </span>

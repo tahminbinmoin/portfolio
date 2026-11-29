@@ -5,22 +5,22 @@
 
 export const site = {
   name: "Tahmin Bin Moin",
-  shortName: "TAHMIN",
+  shortName: "The M Studio",
   location: "Dhaka, Bangladesh",
   timezone: "Asia/Dhaka",
   url: "https://tahminbinmoin.vercel.app",
 
   // Shown in the browser tab and Google results
-  title: "Tahmin Bin Moin — Portfolio",
+  title: "The M Studio — Tahmin Bin Moin",
   description:
     "Design, video editing and content work by Tahmin Bin Moin. Carousels, brand identities, edits and campaigns for teams that want to stand out.",
 
   // Hero (the opening lines at the top of the page)
   hero: {
     welcome: "Welcome to",
-    name: "Tahmin's Studio",
+    name: "The M Studio",
     questionBefore: "Are your posts getting ",
-    highlight: "SWIPED",
+    highlight: "swiped",
     questionAfter: ", or skipped?",
     line1: "I turn ideas, products and brands into LinkedIn and Instagram carousels people actually swipe through.",
     line2: "Educational carousels, brand stories and launch campaigns: designed, written and ready to post.",
