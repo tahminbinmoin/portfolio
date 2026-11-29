@@ -7,7 +7,7 @@ export function Services() {
     <section className="services wrap" id="services">
       <div className="sec-head">
         <span className="sec-num">03</span><span className="sec-tag">Services</span>
-        <h2 className="display">What I bring<br /><span className="ember">to your team</span></h2>
+        <h2 className="display">What I Bring<br /><span className="ember">To Your Team</span></h2>
       </div>
       <div className="svc-grid">
         {site.services.map((s, i) => (
@@ -20,9 +20,9 @@ export function Services() {
         ))}
         <a href="#contact" className="svc svc-cta">
           <span className="svc-idx">+</span>
-          <h3>Something else<br />in mind?</h3>
+          <h3>Something Else<br />In Mind?</h3>
           <p>Tell me what your team needs. If I can&apos;t do it yet, I&apos;ll learn fast or point you to someone who can.</p>
-          <span className="btn-ember sm"><span className="dot" />Let&apos;s talk</span>
+          <span className="btn-ember sm"><span className="dot" />Let&apos;s Talk</span>
         </a>
       </div>
     </section>

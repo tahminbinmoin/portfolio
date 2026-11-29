@@ -47,29 +47,29 @@ export const site = {
 
   services: [
     {
-      title: "Brand & graphic design",
+      title: "Brand & Graphic Design",
       text: "Logos, identities, social graphics and carousels that look like one brand everywhere.",
-      tags: ["Logos", "Carousels", "Brand systems"],
+      tags: ["Logos", "Carousels", "Brand Systems"],
     },
     {
-      title: "Video editing",
+      title: "Video Editing",
       text: "Hook-first short-form and YouTube edits with captions, B-roll, sound design and grading.",
       tags: ["Reels & Shorts", "YouTube", "Colour"],
     },
     {
-      title: "Social media & content",
+      title: "Social Media & Content",
       text: "Content calendars, LinkedIn posts and captions written for the people you want to reach.",
       tags: ["LinkedIn", "Instagram", "Copy"],
     },
     {
-      title: "E-commerce & operations",
+      title: "E-Commerce & Operations",
       text: "Product listings, order flow and the everyday work that keeps an online shop running.",
-      tags: ["Listings", "Orders", "Customer care"],
+      tags: ["Listings", "Orders", "Customer Care"],
     },
     {
-      title: "Research & outreach",
+      title: "Research & Outreach",
       text: "Finding the right people, organisations and opportunities, then writing the first message.",
-      tags: ["Lead research", "Outreach", "Tracking"],
+      tags: ["Lead Research", "Outreach", "Tracking"],
     },
   ],
 
