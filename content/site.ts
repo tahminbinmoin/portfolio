@@ -8,7 +8,7 @@ export const site = {
   shortName: "TAHMIN",
   location: "Dhaka, Bangladesh",
   timezone: "Asia/Dhaka",
-  url: "https://tahmin-portfolio.vercel.app",
+  url: "https://tahminbinmoin.vercel.app",
 
   // Shown in the browser tab and Google results
   title: "Tahmin Bin Moin — Portfolio",
