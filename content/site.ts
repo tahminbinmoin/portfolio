@@ -29,9 +29,9 @@ export const site = {
   photo: "",
 
   // Contact — fill these in; empty ones are hidden
-  email: "",
+  email: "tbmoin6500@gmail.com",
   links: {
-    linkedin: "",
+    linkedin: "https://www.linkedin.com/in/tahmin-bin-moin-464a51213/",
     instagram: "",
     github: "https://github.com/tahminbinmoin",
     website: "https://tahminbinmoin.github.io",
