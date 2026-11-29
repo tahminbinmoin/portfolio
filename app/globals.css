@@ -86,6 +86,17 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .hero-mail { display: inline-block; margin-top: 14px; font-family: var(--f-mono); font-size: 13px; color: var(--muted); transition: color .2s; }
 .hero-mail:hover { color: #fff; }
 
+/* orbit ring */
+.orbit-block { --orbit-r: 470px; position: relative; z-index: 2; margin-top: 24px; user-select: none; }
+.orbit-stage { position: relative; height: 430px; perspective: 2400px; perspective-origin: 50% 50%; touch-action: pan-y; cursor: grab; }
+.orbit-stage:active { cursor: grabbing; }
+.orbit-ring { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
+.orbit-item { position: absolute; left: -95px; top: -119px; width: 190px; height: 238px; border-radius: 14px; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  border: 1px solid rgba(221,214,254,.28); box-shadow: 0 0 30px -6px rgba(139,92,246,.55); -webkit-user-drag: none; transition: box-shadow .3s, border-color .3s; }
+.orbit-item img { object-fit: cover; pointer-events: none; }
+.orbit-item.on { border-color: rgba(221,214,254,.85); box-shadow: 0 0 50px -4px rgba(139,92,246,.95); }
+.orbit-item:hover .flow-open { opacity: 1; transform: none; }
+
 /* coverflow */
 .flow { --step: 240px; position: relative; z-index: 2; margin-top: 46px; user-select: none; }
 .flow-stage { position: relative; height: 420px; perspective: 1400px; transform-style: preserve-3d; touch-action: pan-y; cursor: grab; }
@@ -312,6 +323,9 @@ details p { padding: 0 22px 22px 54px; color: #BBB5D3; }
   .vert { writing-mode: horizontal-tb; }
   .socials.v { flex-direction: row; }
   .flow { --step: 150px; margin-top: 34px; }
+  .orbit-block { --orbit-r: 260px; margin-top: 30px; }
+  .orbit-stage { height: 320px; perspective: 1400px; }
+  .orbit-item { width: 120px; height: 150px; left: -60px; top: -75px; }
   .flow-stage { height: 320px; }
   .flow-card { width: 230px; height: 288px; margin-left: -115px; }
   .flow-title { white-space: normal; font-size: 16px; }

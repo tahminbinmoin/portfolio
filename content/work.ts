@@ -227,23 +227,6 @@ export const categories: Category[] = [
               { label: "Code on GitHub", href: "https://github.com/tahminbinmoin/editflow" },
             ],
           },
-          {
-            slug: "this-portfolio",
-            title: "This portfolio",
-            type: "Web app",
-            summary:
-              "The site you're on. A portfolio where every category, project and line of text comes from one content file, so adding new work is as simple as adding images and a few lines.",
-            slides: 3,
-            notes: [
-              "Categories and sub-categories that grow with my work",
-              "Swipeable 3D designs at the top, and a page for every project",
-              "Every push to GitHub republishes the site on Vercel automatically",
-            ],
-            stack: ["Next.js", "TypeScript", "CSS", "Vercel"],
-            links: [
-              { label: "Code on GitHub", href: "https://github.com/tahminbinmoin/portfolio" },
-            ],
-          },
         ],
       },
       {

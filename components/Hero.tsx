@@ -1,7 +1,7 @@
 import { site } from "@/content/site";
 import { allProjects, slideSrc } from "@/content/work";
 import Socials from "./Socials";
-import Coverflow from "./Coverflow";
+import Orbit from "./Orbit";
 
 export default function Hero() {
   const items = allProjects.filter((p) => p.category.id === "carousels").map((p) => ({
@@ -36,7 +36,7 @@ export default function Hero() {
           {site.email && <a className="hero-mail" href={`mailto:${site.email}`}>{site.email}</a>}
         </div>
 
-        <Coverflow items={items} />
+        <Orbit items={items} />
 
         <div className="hero-right">
           <span className="vert">Follow</span>
