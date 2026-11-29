@@ -2,14 +2,23 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { categories, coverSrc, slideSrc } from "@/content/work";
+import { categories, allProjects, coverSrc, slideSrc, countSlides, countCategory } from "@/content/work";
 
 const fmt = (n: number) => `00:${String(n).padStart(2, "0")}`;
 
 export default function Work() {
-  const [active, setActive] = useState(categories[0].id);
-  const cat = categories.find((c) => c.id === active)!;
-  const count = cat.projects.reduce((n, p) => n + p.slides, 0);
+  const [catId, setCatId] = useState(categories[0].id);
+  const cat = categories.find((c) => c.id === catId)!;
+  const [subId, setSubId] = useState(cat.subcategories[0].id);
+  const sub = cat.subcategories.find((s) => s.id === subId) ?? cat.subcategories[0];
+  const refs = allProjects.filter((p) => p.category.id === cat.id && p.sub.id === sub.id);
+
+  const pickCat = (id: string) => {
+    const c = categories.find((x) => x.id === id)!;
+    setCatId(id);
+    setSubId(c.subcategories[0].id);
+  };
+
   return (
     <section className="work wrap" id="work">
       <div className="sec-head">
@@ -17,40 +26,50 @@ export default function Work() {
         <h2 className="display">Work<span className="ember">.</span></h2>
       </div>
 
-      <div className="clips" role="tablist">
-        {categories.map((c, i) => {
-          const pieces = c.projects.reduce((n, p) => n + p.slides, 0);
-          return (
-            <button key={c.id} role="tab" aria-selected={c.id === active} className={`clip ${c.id === active ? "on" : ""}`} onClick={() => setActive(c.id)}>
-              <span className="clip-top"><span>{String(i + 1).padStart(2, "0")}</span><span>{fmt(pieces)}</span></span>
-              <span className="clip-name">{c.short}</span>
-              <span className="clip-bar"><span /></span>
-            </button>
-          );
-        })}
+      {/* level 1 — categories */}
+      <div className="cats" role="tablist" aria-label="Work categories">
+        <span className="mono-label cats-label">Category</span>
+        {categories.map((c) => (
+          <button key={c.id} role="tab" aria-selected={c.id === catId} className={`cat-tab ${c.id === catId ? "on" : ""}`} onClick={() => pickCat(c.id)}>
+            {c.title}<span className="cat-count">{countCategory(c)}</span>
+          </button>
+        ))}
+      </div>
+      <p className="cat-desc">{cat.blurb}</p>
+
+      {/* level 2 — sub-categories */}
+      <div className="sub-label mono-label">{cat.subLabel ?? "Sub-categories"}</div>
+      <div className="clips" role="tablist" aria-label={`${cat.title} ${cat.subLabel ?? "sub-categories"}`}>
+        {cat.subcategories.map((s, i) => (
+          <button key={s.id} role="tab" aria-selected={s.id === sub.id} className={`clip ${s.id === sub.id ? "on" : ""}`} onClick={() => setSubId(s.id)}>
+            <span className="clip-top"><span>{String(i + 1).padStart(2, "0")}</span><span>{fmt(countSlides(s.projects))}</span></span>
+            <span className="clip-name">{s.short}</span>
+            <span className="clip-bar"><span /></span>
+          </button>
+        ))}
       </div>
 
       <div className="cat-head">
         <div className="cat-title">
-          <span className="cat-icon">{String(categories.indexOf(cat) + 1).padStart(2, "0")}</span>
-          <h3 className="display">{cat.title}</h3>
-          <span className="pill">{count} pieces</span>
+          <span className="cat-icon">{String(cat.subcategories.indexOf(sub) + 1).padStart(2, "0")}</span>
+          <h3 className="display">{sub.title}</h3>
+          <span className="pill">{countSlides(sub.projects)} pieces</span>
         </div>
-        <p className="cat-blurb">{cat.blurb}</p>
-        {cat.pdf && <a className="btn-ghost" href={cat.pdf} target="_blank" rel="noreferrer">Download PDF ↗</a>}
+        <p className="cat-blurb">{sub.blurb}</p>
+        {sub.pdf && <a className="btn-ghost" href={sub.pdf} target="_blank" rel="noreferrer">Download PDF ↗</a>}
       </div>
 
-      <div className="grid" key={cat.id}>
-        {cat.projects.map((p, i) => (
+      <div className="grid" key={cat.id + sub.id}>
+        {refs.map((p, i) => (
           <Link href={`/work/${p.slug}`} key={p.slug} className="card" style={{ animationDelay: `${i * 70}ms` }}>
             <div className="card-media">
               {p.slides > 1 && (
                 <div className="peek" aria-hidden>
-                  <Image src={slideSrc(cat.id, p, 2)} alt="" fill sizes="(max-width: 700px) 50vw, 300px" />
+                  <Image src={slideSrc(p, 2)} alt="" fill sizes="(max-width: 700px) 50vw, 300px" />
                 </div>
               )}
               <div className="cover">
-                <Image src={coverSrc(cat.id, p)} alt={p.title} fill sizes="(max-width: 700px) 90vw, (max-width: 1100px) 45vw, 300px" />
+                <Image src={coverSrc(p)} alt={p.title} fill sizes="(max-width: 700px) 90vw, (max-width: 1100px) 45vw, 300px" />
               </div>
               <span className="badge">{p.slides} {p.slides === 1 ? "slide" : "slides"}</span>
             </div>

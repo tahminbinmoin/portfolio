@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: p.title,
     description: p.summary,
-    openGraph: { title: p.title, description: p.summary, images: [slideSrc(p.category.id, p, 1)] },
+    openGraph: { title: p.title, description: p.summary, images: [slideSrc(p, 1)] },
   };
 }
 
@@ -29,7 +29,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const p = allProjects[idx];
   const next = allProjects[(idx + 1) % allProjects.length];
   const prev = allProjects[(idx - 1 + allProjects.length) % allProjects.length];
-  const slides = Array.from({ length: p.slides }, (_, i) => slideSrc(p.category.id, p, i + 1));
+  const slides = Array.from({ length: p.slides }, (_, i) => slideSrc(p, i + 1));
 
   return (
     <>
@@ -38,7 +38,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <Link href="/#work" className="back">← All work</Link>
         <div className="proj-head">
           <div>
-            <div className="sec-tag">{p.category.title} · {p.type}</div>
+            <div className="sec-tag">{p.category.title} · {p.sub.title} · {p.type}</div>
             <h1 className="display proj-title">{p.title}</h1>
             <p className="lead">{p.summary}</p>
             {p.notes && (
@@ -46,13 +46,14 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             )}
             <div className="proj-actions">
               {p.link && <a className="btn-ember" href={p.link.href} target="_blank" rel="noreferrer"><span className="dot" />{p.link.label}</a>}
-              {p.category.pdf && <a className="btn-ghost" href={p.category.pdf} target="_blank" rel="noreferrer">Download the full {p.category.title.toLowerCase()} PDF ↗</a>}
+              {p.sub.pdf && <a className="btn-ghost" href={p.sub.pdf} target="_blank" rel="noreferrer">Download the full {p.sub.title.toLowerCase()} PDF ↗</a>}
             </div>
           </div>
           <div className="proj-meta">
             <div><span className="mono-label">Slides</span><b>{p.slides}</b></div>
             <div><span className="mono-label">Format</span><b>{(p.ratio ?? "4 / 5").replace(" / ", ":")}</b></div>
-            <div><span className="mono-label">Category</span><b>{p.category.short}</b></div>
+            <div><span className="mono-label">Category</span><b>{p.category.title}</b></div>
+            <div><span className="mono-label">{p.category.subLabelSingular ?? "Sub-category"}</span><b>{p.sub.short}</b></div>
           </div>
         </div>
 

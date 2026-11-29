@@ -142,6 +142,15 @@ section { position: relative; }
 
 /* work */
 .work { padding-top: 60px; padding-bottom: 80px; border-top: 1px solid var(--line); }
+.cats { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.cats-label { margin-right: 6px; }
+.cat-tab { display: inline-flex; align-items: center; gap: 10px; font-family: var(--f-display); text-transform: uppercase; font-size: 26px; letter-spacing: .02em; padding: 10px 14px 10px 22px; border-radius: 999px; border: 1px solid var(--line2); background: var(--panel); transition: all .2s; }
+.cat-tab:hover { border-color: rgba(167,139,250,.6); }
+.cat-tab.on { background: var(--grad); color: #1A0B3B; border-color: transparent; box-shadow: 0 10px 30px -10px rgba(139,92,246,.9); }
+.cat-count { font-family: var(--f-mono); font-size: 12px; letter-spacing: 0; border-radius: 999px; padding: 3px 9px; background: rgba(255,255,255,.08); }
+.cat-tab.on .cat-count { background: rgba(26,11,59,.14); }
+.cat-desc { color: #B9B3D3; margin: 14px 0 34px; max-width: 640px; }
+.sub-label { margin-bottom: 12px; }
 .clips { display: flex; gap: 10px; padding: 10px; border: 1px solid var(--line); border-radius: 16px; background: var(--bg2); overflow-x: auto; }
 .clip { flex: 1; min-width: 200px; text-align: left; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; background: var(--panel); transition: all .2s; }
 .clip:hover { border-color: var(--line2); }

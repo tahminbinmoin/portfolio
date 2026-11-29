@@ -5,10 +5,10 @@ import Coverflow from "./Coverflow";
 
 export default function Hero() {
   const items = allProjects.map((p) => ({
-    src: slideSrc(p.category.id, p, 1),
+    src: slideSrc(p, 1),
     title: p.title,
     type: p.type,
-    category: p.category.short,
+    category: p.sub.short,
     href: `/work/${p.slug}`,
   }));
   const h = site.hero;

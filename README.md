@@ -8,38 +8,56 @@ All content lives in two files:
 
 | File | What it controls |
 |---|---|
-| `content/work.ts` | Categories, projects and their slides |
-| `content/site.ts` | Name, intro, stats, services, about, FAQ, contact links |
+| `content/work.ts` | Categories, sub-categories, projects and their slides |
+| `content/site.ts` | Name, opening lines, stats, services, about, FAQ, contact links |
 
-### Add a project to an existing category
+Work is organised in three levels:
 
-1. Export your slides as images and name them `01.webp`, `02.webp`, `03.webp` …
+```
+Category        →  Sub-category    →  Projects
+Carousels       →  Brand Design    →  5 logo mistakes…, Cha Bari…, …
+                →  Video Editing   →  …
+                →  Clothing Brand  →  …
+```
+
+Images live in a matching folder: `public/work/<category-id>/<subcategory-id>/<project-slug>/`
+
+### Add a project
+
+1. Export your slides as images named `01.webp`, `02.webp`, `03.webp` …
    (JPG or PNG also work — set `ext: "jpg"` or `ext: "png"` on the project).
-2. Put them in a new folder: `public/work/<category-id>/<project-slug>/`
-   e.g. `public/work/brand-design/my-new-logo/`
-3. Open `content/work.ts` and add an entry to that category's `projects` list:
+2. Put them in, for example, `public/work/carousels/brand-design/my-new-carousel/`
+3. In `content/work.ts`, add an entry to that sub-category's `projects` list:
 
 ```ts
 {
-  slug: "my-new-logo",
-  title: "A new logo for …",
-  type: "Logo design",
+  slug: "my-new-carousel",          // must be unique across the whole site
+  title: "A new carousel about …",
+  type: "LinkedIn carousel",
   summary: "One or two sentences about the project.",
-  slides: 5,
+  slides: 7,
   // optional:
-  // ratio: "16 / 9",            // for landscape images
+  // ratio: "16 / 9",               // for landscape images
   // notes: ["Point one", "Point two"],
-  // link: { label: "Watch on YouTube", href: "https://…" },
+  // link: { label: "See the post", href: "https://…" },
 },
 ```
 
-The project gets its own page at `/work/my-new-logo` automatically, and it
-shows up on the home page, in the hero orbit and in next/previous links.
+The project gets its own page at `/work/my-new-carousel` automatically and
+shows up in the Work section, in the swipeable designs at the top, and in the
+next/previous links.
 
-### Add a new category (e.g. "HR & operations", "Web projects", "Video reels")
+### Add a sub-category (e.g. a new industry under Carousels)
 
-Copy one category block in `content/work.ts`, give it a new `id`, `title`,
-`short` and `blurb`, and add its projects. A new tab appears in the Work section.
+Copy one block inside `subcategories`, give it a new `id`, `title`, `short`
+and `blurb`, and create its image folder `public/work/carousels/<new-id>/`.
+
+### Add a category (e.g. "Video edits", "Logos", "Web projects")
+
+Copy the whole Carousels block, change its `id`, `title`, `blurb` and
+`subLabel` (what its sub-categories are called, e.g. "Clients" or "Styles"),
+and give it its own sub-categories. A new category button appears in the
+Work section, and images go in `public/work/<new-category-id>/…`.
 
 ### Change text, links or stats
 
