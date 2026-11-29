@@ -11,7 +11,7 @@
   --ember2: #C4B5FD;
   --ember-soft: rgba(139, 92, 246, .16);
   --grad: linear-gradient(135deg, #FFFFFF 0%, #DDD3FF 35%, #A78BFA 65%, #7C3AED 100%);
-  --r: 300px; /* orbit radius */
+  --r: 340px; /* orbit radius */
   --maxw: 1240px;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -78,9 +78,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .hero-glow { position: absolute; left: 50%; bottom: -260px; width: 900px; height: 520px; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(167,139,250,.75), rgba(139,92,246,.25) 55%, transparent); filter: blur(30px); }
 .hero-word { position: absolute; left: 0; right: 0; top: 4%; text-align: center; font-family: var(--f-display); font-size: clamp(120px, 23vw, 360px); line-height: .9; letter-spacing: .02em;
   background: linear-gradient(180deg, #FFFFFF 0%, #E4DBFF 25%, #A78BFA 55%, rgba(124,58,237,.12) 88%); -webkit-background-clip: text; background-clip: text; color: transparent; user-select: none; }
-.orbit-wrap { position: absolute; left: 50%; top: 60%; width: 0; height: 0; perspective: 2200px; perspective-origin: 50% 20%; z-index: 1; }
+.orbit-wrap { position: absolute; left: 56%; top: 50%; width: 0; height: 0; perspective: 2200px; perspective-origin: 50% 20%; z-index: 1; }
 .orbit { position: absolute; left: 0; top: 0; transform-style: preserve-3d; animation: spin 46s linear infinite; }
-.orbit-card { position: absolute; left: -54px; top: -68px; width: 108px; height: 135px; border-radius: 10px; overflow: hidden; backface-visibility: hidden;
+.orbit-card { position: absolute; left: -64px; top: -80px; width: 128px; height: 160px; border-radius: 10px; overflow: hidden; backface-visibility: hidden;
   border: 1px solid rgba(221,214,254,.35); box-shadow: 0 0 24px -4px rgba(139,92,246,.55); }
 .orbit-card img { width: 100%; height: 100%; object-fit: cover; }
 @keyframes spin { from { transform: rotateX(-10deg) rotateY(0deg); } to { transform: rotateX(-10deg) rotateY(360deg); } }
@@ -92,12 +92,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .live { width: 8px; height: 8px; border-radius: 50%; background: #3DDC84; box-shadow: 0 0 10px #3DDC84; }
 .prop { position: absolute; width: 150px; aspect-ratio: 4/5; border-radius: 12px; overflow: hidden; border: 1px solid rgba(221,214,254,.25); box-shadow: 0 30px 50px -20px rgba(0,0,0,.9), 0 0 40px -10px rgba(139,92,246,.6); z-index: 2; animation: float 7s ease-in-out infinite; }
 .prop img { width: 100%; height: 100%; object-fit: cover; }
-.p1 { left: 4%; top: 11%; transform: rotate(-12deg); width: 140px; }
+.p1 { left: 31%; top: 8%; transform: rotate(-12deg); width: 130px; }
 .p2 { right: 5%; top: 10%; transform: rotate(10deg); animation-delay: -2s; }
-.p3 { right: 7%; bottom: 10%; transform: rotate(-8deg); animation-delay: -4s; }
+.p3 { right: 13%; bottom: 8%; transform: rotate(-8deg); animation-delay: -4s; }
 .p4 { display: none; }
 @keyframes float { 50% { translate: 0 -12px; } }
-.hero-left { position: absolute; left: 4%; top: 46%; z-index: 5; max-width: 330px; }
+.hero-left { position: absolute; left: 4%; top: 50%; transform: translateY(-50%); z-index: 5; max-width: 340px; }
 .roles { border-left: 2px solid var(--ember); padding-left: 16px; position: relative; }
 .roles::before { content: ""; position: absolute; left: -6px; top: -4px; width: 10px; height: 10px; border-radius: 50%; background: var(--ember); box-shadow: 0 0 12px var(--ember); }
 .role { font-family: var(--f-display); font-size: 34px; line-height: 1.02; text-transform: uppercase; }
@@ -292,7 +292,12 @@ details p { padding: 0 22px 22px 54px; color: #BBB5D3; }
   .svc-grid { grid-template-columns: repeat(2, 1fr); }
   .cat-head { grid-template-columns: 1fr; gap: 16px; }
   .p4, .p1 { display: none; }
-  .hero-left { top: auto; bottom: 6%; }
+  .hero-left { top: 50%; bottom: auto; transform: translateY(-50%); }
+  .orbit-wrap { left: 66%; }
+  .orbit-card { width: 92px; height: 115px; left: -46px; top: -57px; }
+  :root { --r: 230px; }
+  .p2 { right: 4%; top: 6%; width: 120px; }
+  .p3 { right: 8%; bottom: 6%; width: 120px; }
 }
 @media (max-width: 820px) {
   :root { --r: 210px; }
@@ -305,14 +310,11 @@ details p { padding: 0 22px 22px 54px; color: #BBB5D3; }
   .hero { padding: 76px 10px 10px; }
   .hero-frame { height: auto; min-height: 0; max-height: none; padding: 0 20px 30px; display: flex; flex-direction: column; }
   .hero-word { position: relative; top: 0; padding-top: 30px; font-size: 27vw; }
-  .orbit-wrap, .core { position: relative; left: auto; top: auto; transform: none; }
-  .orbit-wrap { height: 300px; width: 100%; margin-top: -40px; }
+  .orbit-wrap { position: relative; left: auto; top: auto; transform: none; height: 340px; width: 100%; margin-top: 20px; }
   .orbit { left: 50%; top: 50%; }
   .orbit-card { width: 86px; height: 108px; left: -43px; top: -54px; }
-  .core { margin: -210px auto 70px; }
-  .core-mono { width: 110px; height: 110px; font-size: 66px; border-radius: 30px; }
   .prop { display: none; }
-  .hero-left { position: relative; left: auto; bottom: auto; max-width: none; }
+  .hero-left { position: relative; left: auto; bottom: auto; top: auto; transform: none; max-width: none; margin-top: 10px; }
   .hero-right { position: relative; right: auto; top: auto; transform: none; flex-direction: row; margin-top: 24px; justify-content: flex-start; }
   .vert { writing-mode: horizontal-tb; }
   .socials.v { flex-direction: row; }

@@ -17,7 +17,6 @@ export default function Hero() {
     <section className="hero" id="top">
       <div className="hero-frame">
         <div className="hero-glow" />
-        <div className="hero-word" aria-hidden>{site.shortName}</div>
 
         <div className="orbit-wrap" aria-hidden>
           <div className="orbit">
@@ -29,10 +28,6 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="core">
-          <div className="core-mono">T</div>
-          <div className="core-status"><span className="live" />{site.status}</div>
-        </div>
 
         {props.map((p, i) => (
           <div key={i} className={p.cls} aria-hidden>
