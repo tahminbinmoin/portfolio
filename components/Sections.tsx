@@ -89,20 +89,15 @@ export function Contact() {
         <div className="sec-tag center">Contact</div>
         <h2 className="mega"><span>Let’s make</span><span className="ember-grad">it work.</span></h2>
         <p className="contact-sub">Hiring for design, video or content? I&apos;d love to hear what you&apos;re building.</p>
+        {site.email && <div className="knock-label">Knock me</div>}
         <div className="contact-cta">
           {site.email ? (
             <a className="btn-ember lg" href={`mailto:${site.email}`}><span className="dot" />{site.email}</a>
           ) : site.links.linkedin ? (
             <a className="btn-ember lg" href={site.links.linkedin} target="_blank" rel="noreferrer"><span className="dot" />Message me on LinkedIn</a>
-          ) : (
-            <a className="btn-ember lg" href={site.links.github} target="_blank" rel="noreferrer"><span className="dot" />Find me on GitHub</a>
-          )}
-          <a className="btn-ghost lg" href="/#work">See the work again</a>
+          ) : null}
         </div>
-        <div className="chips">
-          {["Internship", "Freelance project", "Content for my brand", "Just saying hi"].map((c) => <span key={c}>{c}</span>)}
-        </div>
-        <Socials />
+        <Socials exclude={["website"]} />
       </div>
     </section>
   );
@@ -112,7 +107,7 @@ export function Footer() {
   return (
     <footer className="footer wrap">
       <span className="brand">The <span>M</span> Studio</span>
-      <span className="foot-mid">Design · Video · Content — made in {site.location.split(",")[0]}</span>
+      <span className="foot-mid">Based in {site.location.split(",")[0]}</span>
       <span className="foot-copy">© {new Date().getFullYear()} {site.name}</span>
     </footer>
   );
