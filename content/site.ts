@@ -15,14 +15,16 @@ export const site = {
   description:
     "Design, video editing and content work by Tahmin Bin Moin. Carousels, brand identities, edits and campaigns for teams that want to stand out.",
 
-  // Hero
-  roles: ["Designer", "Video editor", "Content creator"],
-  heroLine: "I make brands look worth noticing, and help teams ship content that works.",
-  heroPills: [
-    { label: "LinkedIn carousels & brand design", href: "#work" },
-    { label: "Short-form & YouTube editing", href: "#work" },
-    { label: "Campaigns for fashion & lifestyle", href: "#work" },
-  ],
+  // Hero (the opening lines at the top of the page)
+  hero: {
+    welcome: "Welcome to",
+    name: "Tahmin's Studio",
+    questionBefore: "Are your posts getting ",
+    highlight: "SWIPED",
+    questionAfter: ", or skipped?",
+    line1: "I turn ideas, products and brands into LinkedIn and Instagram carousels people actually swipe through.",
+    line2: "Educational carousels, brand stories and launch campaigns: designed, written and ready to post.",
+  },
   status: "Open to internships & freelance",
 
   // Optional: put a photo in /public (e.g. /me.jpg) and set it here to show it in About

@@ -1,66 +1,50 @@
-import Image from "next/image";
 import { site } from "@/content/site";
 import { allProjects, slideSrc } from "@/content/work";
 import Socials from "./Socials";
+import Coverflow from "./Coverflow";
 
 export default function Hero() {
-  // orbit uses the first slide of every project; props use a few favourites
-  const ring = allProjects.map((p) => ({ src: slideSrc(p.category.id, p, 1), alt: p.title }));
-  const props = [
-    { src: slideSrc("brand-design", allProjects[1], 5), cls: "prop p1" },
-    { src: slideSrc("video-editing", allProjects[4], 1), cls: "prop p2" },
-    { src: slideSrc("clothing-brand", allProjects[9], 1), cls: "prop p3" },
-    { src: slideSrc("clothing-brand", allProjects[8], 1), cls: "prop p4" },
-  ];
-  const n = ring.length;
+  const items = allProjects.map((p) => ({
+    src: slideSrc(p.category.id, p, 1),
+    title: p.title,
+    type: p.type,
+    category: p.category.short,
+    href: `/work/${p.slug}`,
+  }));
+  const h = site.hero;
   return (
     <section className="hero" id="top">
       <div className="hero-frame">
-        <div className="hero-glow" />
+        <div className="rays" aria-hidden />
+        <div className="hero-glow" aria-hidden />
 
-        <div className="orbit-wrap" aria-hidden>
-          <div className="orbit">
-            {ring.map((r, i) => (
-              <div key={i} className="orbit-card" style={{ transform: `rotateY(${(360 / n) * i}deg) translateZ(var(--r))` }}>
-                <Image src={r.src} alt="" width={160} height={200} sizes="160px" />
-              </div>
-            ))}
+        <div className="hero-copy">
+          <h1 className="hero-title">
+            {h.welcome} <span className="grad-text">{h.name}</span>
+          </h1>
+          <p className="hero-q">
+            {h.questionBefore}<span className="hl">{h.highlight}</span>{h.questionAfter}
+          </p>
+          <p className="hero-sub">{h.line1}</p>
+          <p className="hero-sub strong">{h.line2}</p>
+          <div className="hero-cta">
+            {site.email && (
+              <a className="btn-ember lg knock" href={`mailto:${site.email}`}>
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden><g fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="5.5" width="18" height="13" rx="2.5" /><path d="m4 7 8 6 8-6" /></g></svg>
+                Knock me
+              </a>
+            )}
+            <a className="btn-ghost lg" href="#work">See the carousels</a>
           </div>
+          {site.email && <a className="hero-mail" href={`mailto:${site.email}`}>{site.email}</a>}
         </div>
 
-
-        {props.map((p, i) => (
-          <div key={i} className={p.cls} aria-hidden>
-            <Image src={p.src} alt="" width={220} height={275} sizes="220px" priority={i < 2} />
-          </div>
-        ))}
-
-        <div className="hero-left">
-          <div className="roles">
-            {site.roles.map((r, i) => (
-              <div key={r} className="role">{i > 0 && <span className="amp">&amp;</span>}{r}</div>
-            ))}
-          </div>
-          <p className="hero-line">{site.heroLine}</p>
-          <ul className="hero-pills">
-            {site.heroPills.map((p, i) => (
-              <li key={p.label}><a href={p.href}><span className="idx">{String(i + 1).padStart(2, "0")}</span>{p.label}</a></li>
-            ))}
-          </ul>
-        </div>
+        <Coverflow items={items} />
 
         <div className="hero-right">
           <span className="vert">Follow</span>
-          <Socials vertical />
+          <Socials vertical exclude={["email", "website"]} />
         </div>
-
-        <a href="#work" className="scroll-badge" aria-label="Scroll to work">
-          <svg viewBox="0 0 100 100" className="ring-text">
-            <defs><path id="circ" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" /></defs>
-            <text><textPath href="#circ">SCROLL · EXPLORE · SCROLL · EXPLORE ·</textPath></text>
-          </svg>
-          <span className="arrow">↓</span>
-        </a>
       </div>
     </section>
   );

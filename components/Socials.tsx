@@ -16,10 +16,10 @@ export function socialList() {
   return list;
 }
 
-export default function Socials({ vertical = false }: { vertical?: boolean }) {
+export default function Socials({ vertical = false, exclude = [] }: { vertical?: boolean; exclude?: string[] }) {
   return (
     <div className={`socials ${vertical ? "v" : ""}`}>
-      {socialList().map((s) => (
+      {socialList().filter((s) => !exclude.includes(s.key)).map((s) => (
         <a key={s.key} href={s.href} target={s.key === "email" ? undefined : "_blank"} rel="noreferrer" aria-label={s.label} title={s.label}>
           <svg viewBox="0 0 24 24" width="18" height="18">{icons[s.key]}</svg>
         </a>
