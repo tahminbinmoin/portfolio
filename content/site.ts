@@ -82,13 +82,6 @@ export const site = {
     experience: [
       { role: "E-Commerce Operations & Social Media Executive", org: "The Heisenberg's Online Shop", period: "2020 – 2023" },
       { role: "Teaching Assistant", org: "Vertical Horizon", period: "2022 – 2024" },
-      { role: "BBA student", org: "BRAC University", period: "2023 – present" },
-    ],
-    tools: ["Premiere Pro", "After Effects"],
-    sideProjects: [
-      { name: "Steady", text: "Habit & goal tracker web app", href: "https://github.com/tahminbinmoin/steady" },
-      { name: "Berth", text: "Mac-style dock for Windows 11", href: "https://github.com/tahminbinmoin/berth" },
-      { name: "EditFlow", text: "Story-first short-form video editor", href: "https://github.com/tahminbinmoin/editflow" },
     ],
   },
 

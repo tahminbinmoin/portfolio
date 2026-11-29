@@ -29,6 +29,8 @@ export type Project = {
   ratio?: string;            // image aspect ratio, default "4 / 5"
   notes?: string[];          // optional bullet points shown on the project page
   link?: { label: string; href: string }; // optional external link (live post, video, site)
+  links?: { label: string; href: string }[]; // optional extra links, e.g. GitHub + live site
+  stack?: string[];          // optional tools / tech used, shown as tags on the project page
 };
 
 export type Subcategory = {
@@ -46,6 +48,7 @@ export type Category = {
   blurb: string;
   subLabel?: string;         // what the sub-categories are called, e.g. "Industries"
   subLabelSingular?: string; // e.g. "Industry" (shown on project pages)
+  countBy?: "slides" | "projects"; // what the numbers on the tabs count (default: slides)
   subcategories: Subcategory[];
 };
 
@@ -173,6 +176,105 @@ export const categories: Category[] = [
       },
     ],
   },
+  {
+    id: "vibe-coded-projects",
+    title: "Vibe Coded Projects",
+    blurb: "Apps I've designed and built with Claude, from the first idea to published code on GitHub.",
+    subLabel: "Types",
+    subLabelSingular: "Type",
+    countBy: "projects",
+    subcategories: [
+      {
+        id: "web-apps",
+        title: "Web Apps",
+        short: "Web Apps",
+        blurb: "Apps that run in the browser, live on Vercel.",
+        projects: [
+          {
+            slug: "steady",
+            title: "Steady: habit & monthly goal tracker",
+            type: "Web app",
+            summary:
+              "Set a few goals for the month, tick each one off once a day, and watch your consistency in weekly, monthly and yearly charts. Past days can't be edited, so your streak is always honest.",
+            slides: 3,
+            notes: [
+              "Dashboard, habits, calendar, analytics and a GitHub-style yearly heatmap",
+              "The database decides what \"today\" is from your timezone, so nobody can tick tomorrow or fix yesterday",
+              "Light and dark themes, and layouts for phone, tablet and desktop",
+            ],
+            stack: ["Next.js", "TypeScript", "Tailwind", "Supabase", "Vercel"],
+            links: [
+              { label: "Open the app", href: "https://steady-eight-swart.vercel.app" },
+              { label: "Code on GitHub", href: "https://github.com/tahminbinmoin/steady" },
+            ],
+          },
+          {
+            slug: "editflow",
+            title: "Editflow: AI short-form video editor",
+            type: "Web app",
+            summary:
+              "Upload a talking-head, podcast or product clip and Editflow turns it into a vertical 9:16 reel. It cuts word by word, removes silences, fillers and stutters, and uses AI to pick the strongest hook and add B-roll and motion graphics.",
+            slides: 3,
+            notes: [
+              "Clean cut at word level, with captions rebuilt from the kept words",
+              "Two AI passes (a story editor, then a senior-editor review) shape the reel",
+              "ChatGPT or Claude adds B-roll and 18 animated motion graphics",
+              "Renders the MP4 in the browser, so footage never passes through a server",
+            ],
+            stack: ["React", "Vite", "Supabase", "ffmpeg.wasm", "OpenAI", "Claude"],
+            links: [
+              { label: "Open the app", href: "https://editflow-brown.vercel.app" },
+              { label: "Code on GitHub", href: "https://github.com/tahminbinmoin/editflow" },
+            ],
+          },
+          {
+            slug: "this-portfolio",
+            title: "This portfolio",
+            type: "Web app",
+            summary:
+              "The site you're on. A portfolio where every category, project and line of text comes from one content file, so adding new work is as simple as adding images and a few lines.",
+            slides: 3,
+            notes: [
+              "Categories and sub-categories that grow with my work",
+              "Swipeable 3D designs at the top, and a page for every project",
+              "Every push to GitHub republishes the site on Vercel automatically",
+            ],
+            stack: ["Next.js", "TypeScript", "CSS", "Vercel"],
+            links: [
+              { label: "Code on GitHub", href: "https://github.com/tahminbinmoin/portfolio" },
+            ],
+          },
+        ],
+      },
+      {
+        id: "desktop-apps",
+        title: "Desktop Apps",
+        short: "Desktop Apps",
+        blurb: "Apps you download and run on your computer.",
+        projects: [
+          {
+            slug: "berth",
+            title: "Berth: a Mac-style dock for Windows 11",
+            type: "Desktop app · open source",
+            summary:
+              "A lightweight, free and open-source dock that adds a centred row of app icons to Windows 11, with hover magnification, dots under running apps and live window previews. It runs next to the taskbar or can tuck it away.",
+            slides: 3,
+            notes: [
+              "Pin apps from Start, drag to reorder, drop files on the dock or the Recycle Bin",
+              "Optional Mac-style menu bar and minimize animations",
+              "A dashboard to customise everything, plus one-click updates",
+              "A single ~1 MB program, offline unless you check for updates",
+            ],
+            stack: ["Rust", "Win32", "Open source"],
+            links: [
+              { label: "Download", href: "https://github.com/tahminbinmoin/berth/releases/latest" },
+              { label: "Code on GitHub", href: "https://github.com/tahminbinmoin/berth" },
+            ],
+          },
+        ],
+      },
+    ],
+  },
 ];
 
 // helpers
@@ -184,5 +286,7 @@ export const slideSrc = (p: ProjectRef, n: number) =>
   `/work/${p.category.id}/${p.sub.id}/${p.slug}/${String(n).padStart(2, "0")}.${p.ext ?? "webp"}`;
 export const coverSrc = (p: ProjectRef) => slideSrc(p, 1);
 export const countSlides = (projects: Project[]) => projects.reduce((n, p) => n + p.slides, 0);
-export const countCategory = (c: Category) => c.subcategories.reduce((n, sc) => n + countSlides(sc.projects), 0);
+export const countSub = (c: Category, sc: Subcategory) => (c.countBy === "projects" ? sc.projects.length : countSlides(sc.projects));
+export const countCategory = (c: Category) => c.subcategories.reduce((n, sc) => n + countSub(c, sc), 0);
+export const countNoun = (c: Category, n: number) => (c.countBy === "projects" ? (n === 1 ? "project" : "projects") : "pieces");
 export const totalPieces = categories.reduce((n, c) => n + countCategory(c), 0);

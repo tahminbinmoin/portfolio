@@ -43,9 +43,6 @@ export function About() {
           <span className="note-icon">✦</span>
           <p>{a.highlight}</p>
         </div>
-        {a.tools.length > 0 && (
-          <div className="tools"><span className="mono-label">Tools I use</span>{a.tools.map((t) => <span key={t} className="tool">{t}</span>)}</div>
-        )}
       </div>
       <div className="about-side">
         {site.photo ? (
@@ -60,16 +57,6 @@ export function About() {
             </div>
           ))}
         </div>
-        {a.sideProjects.length > 0 && (
-          <div className="side">
-            <span className="mono-label">Things I&apos;ve built</span>
-            {a.sideProjects.map((s) => (
-              <a key={s.name} href={s.href} target="_blank" rel="noreferrer" className="side-item">
-                <span className="side-name">{s.name}</span><span className="side-text">{s.text}</span><span className="side-arrow">↗</span>
-              </a>
-            ))}
-          </div>
-        )}
       </div>
     </section>
   );

@@ -4,7 +4,7 @@ import Socials from "./Socials";
 import Coverflow from "./Coverflow";
 
 export default function Hero() {
-  const items = allProjects.map((p) => ({
+  const items = allProjects.filter((p) => p.category.id === "carousels").map((p) => ({
     src: slideSrc(p, 1),
     title: p.title,
     type: p.type,
@@ -15,9 +15,6 @@ export default function Hero() {
   return (
     <section className="hero" id="top">
       <div className="hero-frame">
-        <div className="rays" aria-hidden />
-        <div className="hero-glow" aria-hidden />
-
         <div className="hero-copy">
           <h1 className="hero-title">
             {h.welcome} <span className="grad-text">{h.name}</span>

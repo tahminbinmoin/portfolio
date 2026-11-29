@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { categories, allProjects, coverSrc, slideSrc, countSlides, countCategory } from "@/content/work";
+import { categories, allProjects, coverSrc, slideSrc, countSub, countCategory, countNoun } from "@/content/work";
 
 const fmt = (n: number) => `00:${String(n).padStart(2, "0")}`;
 
@@ -42,7 +42,7 @@ export default function Work() {
       <div className="clips" role="tablist" aria-label={`${cat.title} ${cat.subLabel ?? "sub-categories"}`}>
         {cat.subcategories.map((s, i) => (
           <button key={s.id} role="tab" aria-selected={s.id === sub.id} className={`clip ${s.id === sub.id ? "on" : ""}`} onClick={() => setSubId(s.id)}>
-            <span className="clip-top"><span>{String(i + 1).padStart(2, "0")}</span><span>{fmt(countSlides(s.projects))}</span></span>
+            <span className="clip-top"><span>{String(i + 1).padStart(2, "0")}</span><span>{fmt(countSub(cat, s))}</span></span>
             <span className="clip-name">{s.short}</span>
             <span className="clip-bar"><span /></span>
           </button>
@@ -53,7 +53,7 @@ export default function Work() {
         <div className="cat-title">
           <span className="cat-icon">{String(cat.subcategories.indexOf(sub) + 1).padStart(2, "0")}</span>
           <h3 className="display">{sub.title}</h3>
-          <span className="pill">{countSlides(sub.projects)} pieces</span>
+          <span className="pill">{countSub(cat, sub)} {countNoun(cat, countSub(cat, sub))}</span>
         </div>
         <p className="cat-blurb">{sub.blurb}</p>
         {sub.pdf && <a className="btn-ghost" href={sub.pdf} target="_blank" rel="noreferrer">Download PDF ↗</a>}

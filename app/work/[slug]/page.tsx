@@ -41,11 +41,17 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <div className="sec-tag">{p.category.title} · {p.sub.title} · {p.type}</div>
             <h1 className="display proj-title">{p.title}</h1>
             <p className="lead">{p.summary}</p>
+            {p.stack && (
+              <div className="tags proj-stack">{p.stack.map((t) => <span key={t}>{t}</span>)}</div>
+            )}
             {p.notes && (
               <ul className="proj-notes">{p.notes.map((n) => <li key={n}>{n}</li>)}</ul>
             )}
             <div className="proj-actions">
               {p.link && <a className="btn-ember" href={p.link.href} target="_blank" rel="noreferrer"><span className="dot" />{p.link.label}</a>}
+              {p.links?.map((l, k) => (
+                <a key={l.href} className={k === 0 ? "btn-ember" : "btn-ghost"} href={l.href} target="_blank" rel="noreferrer">{k === 0 && <span className="dot" />}{l.label} ↗</a>
+              ))}
               {p.sub.pdf && <a className="btn-ghost" href={p.sub.pdf} target="_blank" rel="noreferrer">Download the full {p.sub.title.toLowerCase()} PDF ↗</a>}
             </div>
           </div>
