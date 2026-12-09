@@ -3,14 +3,12 @@ import localFont from "next/font/local";
 import { site } from "@/content/site";
 import "./globals.css";
 
-const display = localFont({
+const serif = localFont({
   src: [
-    { path: "./fonts/jakarta-500.woff2", weight: "500" },
-    { path: "./fonts/jakarta-600.woff2", weight: "600" },
-    { path: "./fonts/jakarta-700.woff2", weight: "700" },
-    { path: "./fonts/jakarta-800.woff2", weight: "800" },
+    { path: "./fonts/serif-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/serif-400i.woff2", weight: "400", style: "italic" },
   ],
-  variable: "--f-display",
+  variable: "--f-serif",
   display: "swap",
 });
 const body = localFont({
@@ -40,17 +38,17 @@ export const metadata: Metadata = {
     title: site.title,
     description: site.description,
     type: "website",
-    images: ["/work/brand-design/logo-mistakes/01.webp"],
+    images: ["/work/carousels/brand-design/logo-mistakes/01.webp"],
   },
   twitter: { card: "summary_large_image" },
   authors: [{ name: site.name }],
 };
 
-export const viewport: Viewport = { themeColor: "#0B0914" };
+export const viewport: Viewport = { themeColor: "#FFFFFF" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
+    <html lang="en" className={`${serif.variable} ${body.variable} ${mono.variable}`}>
       <body>{children}</body>
     </html>
   );

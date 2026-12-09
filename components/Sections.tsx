@@ -1,114 +1,124 @@
-import Image from "next/image";
+import Link from "next/link";
 import { site } from "@/content/site";
-import Socials from "./Socials";
+import { categories, countCategory, countNoun, allProjects, coverSrc } from "@/content/work";
+import Reveal from "./Reveal";
+import Btn from "./Btn";
+import Parallax from "./Parallax";
+import { QuoteIcon, ArrowUpRight, MailIcon } from "./Icons";
 
-export function Services() {
-  return (
-    <section className="services wrap" id="services">
-      <div className="sec-head">
-        <span className="sec-num">03</span><span className="sec-tag">Services</span>
-        <h2 className="display">What I Bring<br /><span className="ember">To Your Team</span></h2>
-      </div>
-      <div className="svc-grid">
-        {site.services.map((s, i) => (
-          <article key={s.title} className="svc">
-            <div className="svc-top"><span className="svc-idx">{String(i + 1).padStart(2, "0")}</span><span className="svc-line" /></div>
-            <h3>{s.title}</h3>
-            <p>{s.text}</p>
-            <div className="tags">{s.tags.map((t) => <span key={t}>{t}</span>)}</div>
-          </article>
-        ))}
-        <a href="#contact" className="svc svc-cta">
-          <span className="svc-idx">+</span>
-          <h3>Something Else<br />In Mind?</h3>
-          <p>Tell me what your team needs. If I can&apos;t do it yet, I&apos;ll learn fast or point you to someone who can.</p>
-          <span className="btn-ember sm"><span className="dot" />Let&apos;s Talk</span>
-        </a>
-      </div>
-    </section>
-  );
-}
-
+/* ── Quote / about ── */
 export function About() {
   const a = site.about;
+  const [before, after] = a.highlight.split(a.highlightAccent);
+  const pic = allProjects.find((p) => p.slug === a.photoProject) ?? allProjects[0];
   return (
-    <section className="about wrap" id="about">
-      <div className="about-text">
-        <div className="sec-head left">
-          <span className="sec-num">04</span><span className="sec-tag">About</span>
-        </div>
-        <h2 className="display">About <span className="ember">me</span></h2>
-        <p className="lead">{a.intro}</p>
-        <div className="note">
-          <span className="note-icon">✦</span>
-          <p>{a.highlight}</p>
-        </div>
-      </div>
-      <div className="about-side">
-        {site.photo ? (
-          <div className="photo"><Image src={site.photo} alt={site.name} fill sizes="400px" /></div>
-        ) : null}
-        <div className="timeline">
-          <span className="mono-label">Experience</span>
-          {a.experience.map((e) => (
-            <div key={e.role + e.org} className="tl-item">
-              <span className="tl-dot" />
-              <div><div className="tl-role">{e.role}</div><div className="tl-org">{e.org} · {e.period}</div></div>
-            </div>
-          ))}
-        </div>
+    <section className="quote" id="about">
+      <Reveal delay={0.1} className="quote-icon"><QuoteIcon /></Reveal>
+      <Reveal delay={0.2}>
+        <p className="quote-text">{before}<span className="serif">{a.highlightAccent}</span>{after}</p>
+      </Reveal>
+      <Reveal delay={0.3} className="quote-author">{site.name}</Reveal>
+      <Reveal delay={0.35} className="quote-intro"><p>{a.intro}</p></Reveal>
+      <Reveal delay={0.4} className="logos">
+        {a.experience.map((e) => (
+          <div key={e.org} className="logo-item">
+            <span className="logo-name">{e.org}</span>
+            <span className="logo-role">{e.role} · {e.period}</span>
+          </div>
+        ))}
+      </Reveal>
+      <Reveal delay={0.5} className="quote-pic">
+        <Parallax src={coverSrc(pic)} alt={pic.title} />
+      </Reveal>
+    </section>
+  );
+}
+
+/* ── Category cards (laid out like the two pricing cards) ── */
+export function Categories() {
+  return (
+    <section className="cats-sec" id="categories">
+      <div className="cats-grid">
+        {categories.map((c, i) => {
+          const dark = i % 2 === 0;
+          const n = countCategory(c);
+          return (
+            <Reveal key={c.id} delay={0.1 + i * 0.1} className={`cat-card ${dark ? "dark" : "light"}`}>
+              <h3>{c.title}</h3>
+              <p className="cat-card-desc">{c.blurb}</p>
+              <div className="cat-card-num">
+                <span>{n}</span>
+                <small>{countNoun(c, n)[0].toUpperCase() + countNoun(c, n).slice(1)} across {c.subcategories.length} {(c.subLabel ?? "sub-categories").toLowerCase()}</small>
+              </div>
+              <div className="cat-card-btns">
+                <Btn href={`#work-${c.id}`} variant={dark ? "light" : "tertiary"}>See the {c.title.toLowerCase()}</Btn>
+                {dark && site.email && <Btn href={`mailto:${site.email}`} variant="ghost-dark">Ask me about it</Btn>}
+              </div>
+            </Reveal>
+          );
+        })}
       </div>
     </section>
   );
 }
 
+/* ── FAQ ── */
 export function Faq() {
   return (
-    <section className="faq wrap" id="faq">
-      <div className="sec-head">
-        <span className="sec-num">05</span><span className="sec-tag">FAQ</span>
-        <h2 className="display">Questions?<br /><span className="ember">Quick answers.</span></h2>
-      </div>
+    <section className="faq" id="faq">
+      <Reveal delay={0.1}><h2 className="big-h">Quick <span className="serif">answers</span></h2></Reveal>
       <div className="faq-list">
         {site.faq.map((f, i) => (
-          <details key={f.q} open={i === 0}>
-            <summary><span className="faq-idx">{String(i + 1).padStart(2, "0")}</span>{f.q}<span className="plus" /></summary>
-            <p>{f.a}</p>
-          </details>
+          <Reveal key={f.q} delay={0.15 + i * 0.07}>
+            <details open={i === 0}>
+              <summary>{f.q}<span className="plus" aria-hidden /></summary>
+              <p>{f.a}</p>
+            </details>
+          </Reveal>
         ))}
       </div>
     </section>
   );
 }
 
-export function Contact() {
+/* ── Footer, copyright, floating nav ── */
+export function Footer() {
+  const social = [
+    site.links.linkedin && { label: "LinkedIn", href: site.links.linkedin },
+    site.links.github && { label: "GitHub", href: site.links.github },
+    site.links.instagram && { label: "Instagram", href: site.links.instagram },
+  ].filter(Boolean) as { label: string; href: string }[];
   return (
-    <section className="contact" id="contact">
-      <div className="contact-glow" />
-      <div className="wrap contact-inner">
-        <div className="sec-tag center">Contact</div>
-        <h2 className="mega"><span>Let’s make</span><span className="ember-grad">it work.</span></h2>
-        <p className="contact-sub">Hiring for design, video or content? I&apos;d love to hear what you&apos;re building.</p>
-        {site.email && <div className="knock-label">Knock me</div>}
-        <div className="contact-cta">
-          {site.email ? (
-            <a className="btn-ember lg" href={`mailto:${site.email}`}><span className="dot" />{site.email}</a>
-          ) : site.links.linkedin ? (
-            <a className="btn-ember lg" href={site.links.linkedin} target="_blank" rel="noreferrer"><span className="dot" />Message me on LinkedIn</a>
-          ) : null}
+    <>
+      <footer className="footer">
+        <div>{site.email && <Btn href={`mailto:${site.email}`}><MailIcon size={16} />Knock me</Btn>}</div>
+        <div className="foot-right">
+          <span className="foot-arrow"><ArrowUpRight /></span>
+          <div className="foot-col">
+            <Link href="/#work">Work</Link>
+            <Link href="/#services">Services</Link>
+            <Link href="/#about">About</Link>
+            <Link href="/#faq">FAQ</Link>
+          </div>
+          <div className="foot-col">
+            {social.map((s) => <a key={s.label} href={s.href} target="_blank" rel="noreferrer">{s.label}</a>)}
+            {site.email && <a href={`mailto:${site.email}`}>Email</a>}
+          </div>
         </div>
-        <Socials exclude={["website"]} />
+      </footer>
+      <div className="copyright">
+        <span>© {new Date().getFullYear()} {site.shortName}</span>
+        <span>Based in {site.location.split(",")[0]}</span>
       </div>
-    </section>
+    </>
   );
 }
 
-export function Footer() {
+export function BottomNav() {
   return (
-    <footer className="footer wrap">
-      <span className="brand">The <span>M</span> Studio</span>
-      <span className="foot-mid">Based in {site.location.split(",")[0]}</span>
-      <span className="foot-copy">© {new Date().getFullYear()} {site.name}</span>
-    </footer>
+    <nav className="bottom-nav" aria-label="Quick links">
+      <Link href="/" className="bn-mark serif" aria-label={`${site.shortName} home`}>M</Link>
+      {site.email && <Btn href={`mailto:${site.email}`} className="sm">Knock me</Btn>}
+    </nav>
   );
 }

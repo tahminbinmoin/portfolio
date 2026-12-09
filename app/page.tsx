@@ -1,23 +1,25 @@
-import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
-import Stats from "@/components/Stats";
+import Marquee from "@/components/Marquee";
+import Services from "@/components/Services";
 import Work from "@/components/Work";
-import { Services, About, Faq, Contact, Footer } from "@/components/Sections";
+import Partner from "@/components/Partner";
+import { About, Categories, Faq, Footer, BottomNav } from "@/components/Sections";
 
 export default function Home() {
   return (
     <>
-      <Nav />
       <main>
         <Hero />
-        <Stats />
-        <Work />
-        <Services />
+        <Marquee />
         <About />
+        <Categories />
+        <Services />
+        <Work />
         <Faq />
-        <Contact />
+        <Partner />
       </main>
       <Footer />
+      <BottomNav />
     </>
   );
 }

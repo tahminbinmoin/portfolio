@@ -17,13 +17,15 @@ export const site = {
 
   // Hero (the opening lines at the top of the page)
   hero: {
-    welcome: "Welcome to",
-    name: "The M Studio",
-    questionBefore: "Are your posts getting ",
-    highlight: "swiped",
-    questionAfter: ", or skipped?",
+    tagline: "The creative studio of Tahmin Bin Moin",
+    // heading: line 1, then line 2 = accent1 + join + accent2 (accents use the serif font)
+    headingLine1: "Are your posts getting",
+    headingAccent1: "swiped",
+    headingJoin: ", or ",
+    headingAccent2: "skipped?",
     line1: "I turn ideas, products and brands into LinkedIn and Instagram carousels people actually swipe through.",
     line2: "Educational carousels, brand stories and launch campaigns: designed, written and ready to post.",
+    line3: "65+ pieces across brand design, video editing and fashion, plus apps I've built with Claude.",
   },
   status: "Open to internships & freelance",
 
@@ -79,6 +81,8 @@ export const site = {
       "I'm a BBA student at BRAC University in Dhaka who likes making things people actually look at. I've run social media and operations for an online shop, taught students, and built my own apps on the side.",
     highlight:
       "I care about the boring parts too: the brief, the deadline and whether the work did its job.",
+    highlightAccent: "boring parts", // shown in the serif font; must appear in `highlight`
+    photoProject: "first-3-seconds", // project whose cover sits under the quote
     experience: [
       { role: "E-Commerce Operations & Social Media Executive", org: "The Heisenberg's Online Shop", period: "2020 – 2023" },
       { role: "Teaching Assistant", org: "Vertical Horizon", period: "2022 – 2024" },
