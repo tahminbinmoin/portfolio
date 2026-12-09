@@ -21,7 +21,6 @@ export default function Hero() {
     <section className="hero" id="top">
       <div className="wrap">
         <div className="hero-meta">
-          <span><i className="dot" />{site.status}</span>
           <span className="hero-follow">
             Follow
             {follow.map((f) => <a key={f.label} href={f.href} target="_blank" rel="noreferrer">{f.label} ↗</a>)}

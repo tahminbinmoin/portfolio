@@ -62,7 +62,7 @@ ul, ol { list-style: none; }
 
 /* ───────── hero ───────── */
 .hero { padding-top: 120px; }
-.hero-meta { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px 24px; font-family: var(--mono); font-size: 12.5px; color: var(--dim); }
+.hero-meta { display: flex; justify-content: flex-end; align-items: baseline; flex-wrap: wrap; gap: 12px 24px; font-family: var(--mono); font-size: 12.5px; color: var(--dim); }
 .hero-follow { display: flex; gap: 18px; }
 .hero-follow a { color: var(--text); transition: color .2s; }
 .hero-follow a:hover { color: var(--accent); }
@@ -283,7 +283,7 @@ details[open] .plus::after { transform: rotate(0); }
   .all-slides { grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 80px; }
 }
 @media (max-width: 560px) {
-  .hero-meta { flex-direction: column; }
+  .hero-meta { justify-content: flex-start; }
   .stats { grid-template-columns: 1fr; }
   .stat, .stat:first-child { padding: 20px 0; border-bottom: 0; }
   .stat + .stat { border-left: 0; }
