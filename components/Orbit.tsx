@@ -111,21 +111,23 @@ export default function Orbit({ items }: { items: OrbitItem[] }) {
               aria-label={`${it.title} — open project`}
             >
               <Image src={it.src} alt={it.title} fill sizes="200px" draggable={false} priority={k < 4} />
-              <span className="flow-open">Open ↗</span>
             </a>
           ))}
         </div>
       </div>
 
-      <div className="flow-bar">
-        <button onClick={() => go(-1)} aria-label="Previous design">←</button>
+      <div className="flow-bar wrap">
+        <span className="flow-count">{String(front + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}</span>
         <a className="flow-caption" href={active.href} onClick={(e) => { e.preventDefault(); router.push(active.href); }}>
-          <span className="flow-type">{active.category} · {active.type}</span>
           <span className="flow-title">{active.title}</span>
+          <span className="flow-type">{active.category} — {active.type}</span>
         </a>
-        <button onClick={() => go(1)} aria-label="Next design">→</button>
+        <div className="flow-btns">
+          <button onClick={() => go(-1)} aria-label="Previous design">←</button>
+          <button onClick={() => go(1)} aria-label="Next design">→</button>
+        </div>
       </div>
-      <p className="flow-hint">Drag or swipe to spin · click a design to open it</p>
+      <p className="flow-hint wrap">Drag to spin. Click a design to open it.</p>
     </div>
   );
 }

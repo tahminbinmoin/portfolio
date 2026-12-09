@@ -35,11 +35,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     <>
       <Nav />
       <main className="project wrap">
-        <Link href="/#work" className="back">← All work</Link>
+        <Link href="/#work" className="link-arrow back"><span aria-hidden>←</span> All work</Link>
         <div className="proj-head">
           <div>
-            <div className="sec-tag">{p.category.title} · {p.sub.title} · {p.type}</div>
-            <h1 className="display proj-title">{p.title}</h1>
+            <div className="label">{p.category.title} · {p.sub.title} · {p.type}</div>
+            <h1 className="proj-title">{p.title}</h1>
             <p className="lead">{p.summary}</p>
             {p.stack && (
               <div className="tags proj-stack">{p.stack.map((t) => <span key={t}>{t}</span>)}</div>
@@ -48,18 +48,18 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               <ul className="proj-notes">{p.notes.map((n) => <li key={n}>{n}</li>)}</ul>
             )}
             <div className="proj-actions">
-              {p.link && <a className="btn-ember" href={p.link.href} target="_blank" rel="noreferrer"><span className="dot" />{p.link.label}</a>}
+              {p.link && <a className="btn" href={p.link.href} target="_blank" rel="noreferrer">{p.link.label}</a>}
               {p.links?.map((l, k) => (
-                <a key={l.href} className={k === 0 ? "btn-ember" : "btn-ghost"} href={l.href} target="_blank" rel="noreferrer">{k === 0 && <span className="dot" />}{l.label} ↗</a>
+                <a key={l.href} className={k === 0 ? "btn" : "btn btn-line"} href={l.href} target="_blank" rel="noreferrer">{l.label} ↗</a>
               ))}
-              {p.sub.pdf && <a className="btn-ghost" href={p.sub.pdf} target="_blank" rel="noreferrer">Download the full {p.sub.title.toLowerCase()} PDF ↗</a>}
+              {p.sub.pdf && <a className="btn btn-line" href={p.sub.pdf} target="_blank" rel="noreferrer">Download the full {p.sub.title.toLowerCase()} PDF ↗</a>}
             </div>
           </div>
           <div className="proj-meta">
-            <div><span className="mono-label">Slides</span><b>{p.slides}</b></div>
-            <div><span className="mono-label">Format</span><b>{(p.ratio ?? "4 / 5").replace(" / ", ":")}</b></div>
-            <div><span className="mono-label">Category</span><b>{p.category.title}</b></div>
-            <div><span className="mono-label">{p.category.subLabelSingular ?? "Sub-category"}</span><b>{p.sub.short}</b></div>
+            <div><span className="label">Slides</span><b>{p.slides}</b></div>
+            <div><span className="label">Format</span><b>{(p.ratio ?? "4 / 5").replace(" / ", ":")}</b></div>
+            <div><span className="label">Category</span><b>{p.category.title}</b></div>
+            <div><span className="label">{p.category.subLabelSingular ?? "Sub-category"}</span><b>{p.sub.short}</b></div>
           </div>
         </div>
 
@@ -75,8 +75,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </div>
 
         <div className="pn">
-          <Link href={`/work/${prev.slug}`} className="pn-item"><span className="mono-label">← Previous</span><b>{prev.title}</b></Link>
-          <Link href={`/work/${next.slug}`} className="pn-item right"><span className="mono-label">Next →</span><b>{next.title}</b></Link>
+          <Link href={`/work/${prev.slug}`} className="pn-item"><span className="label">← Previous</span><b>{prev.title}</b></Link>
+          <Link href={`/work/${next.slug}`} className="pn-item right"><span className="label">Next →</span><b>{next.title}</b></Link>
         </div>
       </main>
       <Footer />

@@ -4,17 +4,17 @@ import { site } from "@/content/site";
 
 function Counter({ to, suffix }: { to: number; suffix: string }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const [v, setV] = useState(0);
+  const [v, setV] = useState(to);
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    setV(0);
     const io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io.disconnect();
       const start = performance.now();
-      const dur = 1200;
       const step = (t: number) => {
-        const k = Math.min(1, (t - start) / dur);
+        const k = Math.min(1, (t - start) / 1100);
         setV(Math.round(to * (1 - Math.pow(1 - k, 3))));
         if (k < 1) requestAnimationFrame(step);
       };
@@ -23,7 +23,7 @@ function Counter({ to, suffix }: { to: number; suffix: string }) {
     io.observe(el);
     return () => io.disconnect();
   }, [to]);
-  return <span ref={ref} className="num">{v}<em>{suffix}</em></span>;
+  return <span ref={ref} className="num">{v}{suffix}</span>;
 }
 
 export default function Stats() {
@@ -32,8 +32,7 @@ export default function Stats() {
       {site.stats.map((s) => (
         <div key={s.label} className="stat">
           <Counter to={s.value} suffix={s.suffix} />
-          <div className="stat-label">{s.label}</div>
-          <div className="stat-track"><span /></div>
+          <span className="stat-label">{s.label}</span>
         </div>
       ))}
     </section>

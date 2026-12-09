@@ -2,9 +2,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { categories, allProjects, coverSrc, slideSrc, countSub, countCategory, countNoun } from "@/content/work";
-
-const fmt = (n: number) => `00:${String(n).padStart(2, "0")}`;
+import { categories, allProjects, coverSrc, countSub, countCategory, countNoun } from "@/content/work";
 
 export default function Work() {
   const [catId, setCatId] = useState(categories[0].id);
@@ -22,61 +20,43 @@ export default function Work() {
   return (
     <section className="work wrap" id="work">
       <div className="sec-head">
-        <span className="sec-num">02</span><span className="sec-tag">Selected work</span>
-        <h2 className="display">Work<span className="ember">.</span></h2>
+        <h2>Selected work</h2>
+        <p>{cat.blurb}</p>
       </div>
 
       {/* level 1 — categories */}
       <div className="cats" role="tablist" aria-label="Work categories">
-        <span className="mono-label cats-label">Category</span>
         {categories.map((c) => (
           <button key={c.id} role="tab" aria-selected={c.id === catId} className={`cat-tab ${c.id === catId ? "on" : ""}`} onClick={() => pickCat(c.id)}>
-            {c.title}<span className="cat-count">{countCategory(c)}</span>
+            {c.title}<sup>{countCategory(c)}</sup>
           </button>
         ))}
       </div>
-      <p className="cat-desc">{cat.blurb}</p>
 
       {/* level 2 — sub-categories */}
-      <div className="sub-label mono-label">{cat.subLabel ?? "Sub-categories"}</div>
-      <div className="clips" role="tablist" aria-label={`${cat.title} ${cat.subLabel ?? "sub-categories"}`}>
-        {cat.subcategories.map((s, i) => (
-          <button key={s.id} role="tab" aria-selected={s.id === sub.id} className={`clip ${s.id === sub.id ? "on" : ""}`} onClick={() => setSubId(s.id)}>
-            <span className="clip-top"><span>{String(i + 1).padStart(2, "0")}</span><span>{fmt(countSub(cat, s))}</span></span>
-            <span className="clip-name">{s.short}</span>
-            <span className="clip-bar"><span /></span>
+      <div className="subs" role="tablist" aria-label={`${cat.title} ${cat.subLabel ?? "sub-categories"}`}>
+        <span className="subs-label">{cat.subLabel ?? "Sub-categories"}</span>
+        {cat.subcategories.map((s) => (
+          <button key={s.id} role="tab" aria-selected={s.id === sub.id} className={`sub-tab ${s.id === sub.id ? "on" : ""}`} onClick={() => setSubId(s.id)}>
+            {s.short} <span>{countSub(cat, s)}</span>
           </button>
         ))}
       </div>
 
-      <div className="cat-head">
-        <div className="cat-title">
-          <span className="cat-icon">{String(cat.subcategories.indexOf(sub) + 1).padStart(2, "0")}</span>
-          <h3 className="display">{sub.title}</h3>
-          <span className="pill">{countSub(cat, sub)} {countNoun(cat, countSub(cat, sub))}</span>
-        </div>
-        <p className="cat-blurb">{sub.blurb}</p>
-        {sub.pdf && <a className="btn-ghost" href={sub.pdf} target="_blank" rel="noreferrer">Download PDF ↗</a>}
+      <div className="sub-info" key={"i" + cat.id + sub.id}>
+        <p><b>{sub.title}.</b> {sub.blurb} <span className="dim">{countSub(cat, sub)} {countNoun(cat, countSub(cat, sub))}.</span></p>
+        {sub.pdf && <a className="link-arrow" href={sub.pdf} target="_blank" rel="noreferrer">Download the PDF <span aria-hidden>↗</span></a>}
       </div>
 
       <div className="grid" key={cat.id + sub.id}>
         {refs.map((p, i) => (
-          <Link href={`/work/${p.slug}`} key={p.slug} className="card" style={{ animationDelay: `${i * 70}ms` }}>
+          <Link href={`/work/${p.slug}`} key={p.slug} className="card" style={{ animationDelay: `${i * 60}ms` }}>
             <div className="card-media">
-              {p.slides > 1 && (
-                <div className="peek" aria-hidden>
-                  <Image src={slideSrc(p, 2)} alt="" fill sizes="(max-width: 700px) 50vw, 300px" />
-                </div>
-              )}
-              <div className="cover">
-                <Image src={coverSrc(p)} alt={p.title} fill sizes="(max-width: 700px) 90vw, (max-width: 1100px) 45vw, 300px" />
-              </div>
-              <span className="badge">{p.slides} {p.slides === 1 ? "slide" : "slides"}</span>
+              <Image src={coverSrc(p)} alt={p.title} fill sizes="(max-width: 700px) 92vw, (max-width: 1100px) 45vw, 300px" />
             </div>
             <div className="card-body">
-              <div className="card-type">{p.type}</div>
-              <h4>{p.title}</h4>
-              <span className="card-cta">View project →</span>
+              <h3>{p.title}</h3>
+              <span className="card-meta">{p.type} · {p.slides} {p.slides === 1 ? "slide" : "slides"}</span>
             </div>
           </Link>
         ))}

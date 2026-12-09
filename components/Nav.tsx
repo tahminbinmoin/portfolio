@@ -12,12 +12,12 @@ const items = [
 ];
 
 function useClock(tz: string) {
-  const [t, setT] = useState("--:--:--");
+  const [t, setT] = useState("--:--");
   useEffect(() => {
-    const f = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false, timeZone: tz });
+    const f = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: tz });
     const tick = () => setT(f.format(new Date()));
     tick();
-    const id = setInterval(tick, 1000);
+    const id = setInterval(tick, 15000);
     return () => clearInterval(id);
   }, [tz]);
   return t;
@@ -25,37 +25,29 @@ function useClock(tz: string) {
 
 export default function Nav() {
   const time = useClock(site.timezone);
-  const [p, setP] = useState(0);
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
-    const on = () => {
-      const h = document.documentElement;
-      setP(h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight));
-    };
+    const on = () => setScrolled(window.scrollY > 8);
     on();
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, []);
   return (
-    <header className="nav">
+    <header className={`nav ${scrolled ? "scrolled" : ""} ${open ? "open" : ""}`}>
       <div className="nav-inner">
-        <div className="nav-left">
-          <Link href="/" className="brand">The <span>M</span> Studio</Link>
-          <span className="clock" title={`Local time in ${site.location}`}>
-            <span className="rec" /> DHK {time}
-          </span>
-        </div>
-        <nav className={`nav-links ${open ? "open" : ""}`}>
+        <Link href="/" className="brand" onClick={() => setOpen(false)}>The M Studio</Link>
+        <nav className="nav-links">
           {items.map((i) => (
             <a key={i.href} href={i.href} onClick={() => setOpen(false)}>{i.label}</a>
           ))}
         </nav>
         <div className="nav-right">
-          <a href="/#contact" className="btn-ember sm"><span className="dot" />Let&apos;s work</a>
-          <button className="menu" aria-label="Menu" onClick={() => setOpen(!open)}><span /><span /></button>
+          <span className="clock" title={`Local time in ${site.location}`}>Dhaka {time}</span>
+          <a href="/#contact" className="nav-cta">Let&apos;s work <span aria-hidden>↗</span></a>
+          <button className="menu" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}><span /><span /></button>
         </div>
       </div>
-      <div className="progress" style={{ transform: `scaleX(${p})` }} />
     </header>
   );
 }

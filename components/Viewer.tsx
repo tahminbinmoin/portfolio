@@ -22,7 +22,6 @@ export default function Viewer({ slides, title, ratio }: { slides: string[]; tit
             <Image src={s} alt={`${title} — slide ${k + 1}`} fill sizes="(max-width: 700px) 92vw, 560px" priority={k < 2} />
           </div>
         ))}
-        <span className="corner tl" /><span className="corner tr" /><span className="corner bl" /><span className="corner br" />
       </div>
       <div className="viewer-bar">
         <button onClick={() => go(-1)} disabled={i === 0} aria-label="Previous slide">←</button>
