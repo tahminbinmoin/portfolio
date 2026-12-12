@@ -13,17 +13,17 @@ export const site = {
   // Shown in the browser tab and Google results
   title: "The M Studio — Tahmin Bin Moin",
   description:
-    "Design, video editing and content work by Tahmin Bin Moin. Carousels, brand identities, edits and campaigns for teams that want to stand out.",
+    "Short-form video editing, design and content work by Tahmin Bin Moin. Hook-first edits with motion graphics, carousels, brand identities and campaigns for teams that want to stand out.",
 
   // Hero (the opening lines at the top of the page)
   hero: {
     welcome: "Welcome to",
     name: "The M Studio",
-    questionBefore: "Are your posts getting ",
-    highlight: "swiped",
+    questionBefore: "Is your content getting ",
+    highlight: "watched",
     questionAfter: ", or skipped?",
-    line1: "I turn ideas, products and brands into LinkedIn and Instagram carousels people actually swipe through.",
-    line2: "Educational carousels, brand stories and launch campaigns: designed, written and ready to post.",
+    line1: "I turn raw footage into short-form edits people watch to the end, and ideas into carousels they actually swipe through.",
+    line2: "Hook-first shorts with motion graphics, captions, music and sound design, plus carousels, brand stories and launch campaigns.",
   },
   status: "Open to internships & freelance",
 
@@ -40,8 +40,9 @@ export const site = {
   },
 
   stats: [
-    { value: 85, suffix: "+", label: "Pieces in this portfolio" },
-    { value: 3, suffix: "", label: "Industries covered" },
+    { value: 130, suffix: "+", label: "Pieces in this portfolio" },
+    { value: 58, suffix: "", label: "Short-form video edits" },
+    { value: 8, suffix: "", label: "Industries covered" },
     { value: 3, suffix: " yrs", label: "Social media & e-commerce" },
   ],
 
@@ -53,8 +54,8 @@ export const site = {
     },
     {
       title: "Video Editing",
-      text: "Hook-first short-form and YouTube edits with captions, B-roll, sound design and grading.",
-      tags: ["Reels & Shorts", "YouTube", "Colour"],
+      text: "Hook-first Shorts, Reels and TikToks cut from raw talking-head footage, with motion graphics, captions, music, sound design and a clean finish.",
+      tags: ["Shorts & Reels", "Motion Graphics", "Sound Design", "Colour"],
     },
     {
       title: "Social Media & Content",
@@ -76,7 +77,7 @@ export const site = {
   about: {
     heading: "About me",
     intro:
-      "I'm a BBA student at BRAC University in Dhaka who likes making things people actually look at. I've run social media and operations for an online shop, taught students, and built my own apps on the side.",
+      "I'm a BBA student at BRAC University in Dhaka who likes making things people actually look at. I edit short-form videos and design carousels for business, startup, finance, trading, creator and mindset content. Before that I ran social media and operations for an online shop, taught students, and built my own apps on the side.",
     highlight:
       "I care about the boring parts too: the brief, the deadline and whether the work did its job.",
     experience: [
@@ -88,7 +89,11 @@ export const site = {
   faq: [
     {
       q: "What kind of work do you take on?",
-      a: "Design (carousels, logos, social graphics), video editing for short-form and YouTube, and content or operations support for small teams.",
+      a: "Short-form video editing (Shorts, Reels and TikToks with motion graphics, captions and sound design), design (carousels, logos, social graphics), and content or operations support for small teams.",
+    },
+    {
+      q: "What do you need from me to edit a video?",
+      a: "Your raw footage and a line on who it's for. I pick the strongest moments, cut a hook-first short and add motion graphics, captions, music and sound design. You see it before anything is posted.",
     },
     {
       q: "Are you open to internships?",
@@ -100,7 +105,7 @@ export const site = {
     },
     {
       q: "Can I see the files behind these samples?",
-      a: "Yes. Each set is downloadable as a PDF on its project page, and I'm happy to walk you through how I made them.",
+      a: "Yes. Every video edit plays in full on its project page, each carousel set is downloadable as a PDF, and I'm happy to walk you through how I made them.",
     },
   ],
 };

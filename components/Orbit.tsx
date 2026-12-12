@@ -93,7 +93,7 @@ export default function Orbit({ items }: { items: OrbitItem[] }) {
         onPointerEnter={() => { hovering.current = true; }}
         role="region"
         aria-roledescription="carousel"
-        aria-label="Featured designs — drag or swipe to spin, click a design to open it"
+        aria-label="Featured work — drag or swipe to spin, click a piece to open it"
       >
         <div className="orbit-ring" ref={ring}>
           {items.map((it, k) => (
@@ -123,11 +123,11 @@ export default function Orbit({ items }: { items: OrbitItem[] }) {
           <span className="flow-type">{active.category} — {active.type}</span>
         </a>
         <div className="flow-btns">
-          <button onClick={() => go(-1)} aria-label="Previous design">←</button>
-          <button onClick={() => go(1)} aria-label="Next design">→</button>
+          <button onClick={() => go(-1)} aria-label="Previous piece">←</button>
+          <button onClick={() => go(1)} aria-label="Next piece">→</button>
         </div>
       </div>
-      <p className="flow-hint wrap">Drag to spin. Click a design to open it.</p>
+      <p className="flow-hint wrap">Drag to spin. Click a piece to open it.</p>
     </div>
   );
 }

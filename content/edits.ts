@@ -6,8 +6,8 @@ export const videoEdits: Category = {
   id: "video-edits",
   title: "Video Edits",
   blurb: "Short-form edits cut from raw talking-head footage: hooks, captions, motion graphics, sound design and music.",
-  subLabel: "Niches",
-  subLabelSingular: "Niche",
+  subLabel: "Industries",
+  subLabelSingular: "Industry",
   countBy: "projects",
   subcategories: [
     {
