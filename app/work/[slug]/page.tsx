@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Nav from "@/components/Nav";
 import { Footer } from "@/components/Sections";
-import { allProjects, slideSrc } from "@/content/work";
+import { allProjects, slideSrc, coverSrc } from "@/content/work";
 import Viewer from "@/components/Viewer";
 
 export function generateStaticParams() {
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: p.title,
     description: p.summary,
-    openGraph: { title: p.title, description: p.summary, images: [slideSrc(p, 1)] },
+    openGraph: { title: p.title, description: p.summary, images: [coverSrc(p)] },
   };
 }
 
@@ -29,7 +29,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const p = allProjects[idx];
   const next = allProjects[(idx + 1) % allProjects.length];
   const prev = allProjects[(idx - 1 + allProjects.length) % allProjects.length];
-  const slides = Array.from({ length: p.slides }, (_, i) => slideSrc(p, i + 1));
+  const slides = p.video ? [] : Array.from({ length: p.slides }, (_, i) => slideSrc(p, i + 1));
 
   return (
     <>
@@ -56,23 +56,35 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             </div>
           </div>
           <div className="proj-meta">
-            <div><span className="label">Slides</span><b>{p.slides}</b></div>
-            <div><span className="label">Format</span><b>{(p.ratio ?? "4 / 5").replace(" / ", ":")}</b></div>
+            {p.video ? (
+              <div><span className="label">Length</span><b>{p.video.length}</b></div>
+            ) : (
+              <div><span className="label">Slides</span><b>{p.slides}</b></div>
+            )}
+            <div><span className="label">Format</span><b>{(p.video ? "9 / 16" : p.ratio ?? "4 / 5").replace(" / ", ":")}</b></div>
             <div><span className="label">Category</span><b>{p.category.title}</b></div>
             <div><span className="label">{p.category.subLabelSingular ?? "Sub-category"}</span><b>{p.sub.short}</b></div>
           </div>
         </div>
 
-        <Viewer slides={slides} title={p.title} ratio={p.ratio ?? "4 / 5"} />
+        {p.video ? (
+          <div className="vplayer">
+            <video src={p.video.src} poster={p.video.poster} controls playsInline preload="metadata" aria-label={p.title} />
+          </div>
+        ) : (
+          <>
+            <Viewer slides={slides} title={p.title} ratio={p.ratio ?? "4 / 5"} />
 
-        <div className="all-slides">
-          {slides.map((s, i) => (
-            <div key={s} className="slide-tile" style={{ aspectRatio: p.ratio ?? "4 / 5" }}>
-              <Image src={s} alt={`${p.title} — slide ${i + 1}`} fill sizes="(max-width: 700px) 50vw, 25vw" />
-              <span className="slide-n">{String(i + 1).padStart(2, "0")}</span>
+            <div className="all-slides">
+              {slides.map((s, i) => (
+                <div key={s} className="slide-tile" style={{ aspectRatio: p.ratio ?? "4 / 5" }}>
+                  <Image src={s} alt={`${p.title} — slide ${i + 1}`} fill sizes="(max-width: 700px) 50vw, 25vw" />
+                  <span className="slide-n">{String(i + 1).padStart(2, "0")}</span>
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
+          </>
+        )}
 
         <div className="pn">
           <Link href={`/work/${prev.slug}`} className="pn-item"><span className="label">← Previous</span><b>{prev.title}</b></Link>

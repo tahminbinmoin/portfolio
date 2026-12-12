@@ -48,15 +48,19 @@ export default function Work() {
         {sub.pdf && <a className="link-arrow" href={sub.pdf} target="_blank" rel="noreferrer">Download the PDF <span aria-hidden>↗</span></a>}
       </div>
 
-      <div className="grid" key={cat.id + sub.id}>
+      <div className={`grid ${refs.some((p) => p.video) ? "grid-video" : ""}`} key={cat.id + sub.id}>
         {refs.map((p, i) => (
-          <Link href={`/work/${p.slug}`} key={p.slug} className="card" style={{ animationDelay: `${i * 60}ms` }}>
-            <div className="card-media">
-              <Image src={coverSrc(p)} alt={p.title} fill sizes="(max-width: 700px) 92vw, (max-width: 1100px) 45vw, 300px" />
+          <Link href={`/work/${p.slug}`} key={p.slug} className="card" style={{ animationDelay: `${i * 60}ms` }}
+            onMouseEnter={(e) => { const v = e.currentTarget.querySelector("video"); if (v) v.play().catch(() => {}); }}
+            onMouseLeave={(e) => { const v = e.currentTarget.querySelector("video"); if (v) { v.pause(); v.currentTime = 0; } }}>
+            <div className={`card-media ${p.video ? "tall" : ""}`}>
+              <Image src={coverSrc(p)} alt={p.title} fill sizes={p.video ? "(max-width: 700px) 46vw, (max-width: 1100px) 23vw, 240px" : "(max-width: 700px) 92vw, (max-width: 1100px) 45vw, 300px"} />
+              {p.video && <video src={p.video.src} muted loop playsInline preload="none" aria-hidden tabIndex={-1} />}
+              {p.video && <span className="card-len"><span aria-hidden>▶</span> {p.video.length}</span>}
             </div>
             <div className="card-body">
               <h3>{p.title}</h3>
-              <span className="card-meta">{p.type} · {p.slides} {p.slides === 1 ? "slide" : "slides"}</span>
+              <span className="card-meta">{p.type} · {p.video ? p.video.length : `${p.slides} ${p.slides === 1 ? "slide" : "slides"}`}</span>
             </div>
           </Link>
         ))}

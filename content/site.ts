@@ -40,7 +40,7 @@ export const site = {
   },
 
   stats: [
-    { value: 65, suffix: "+", label: "Pieces in this portfolio" },
+    { value: 85, suffix: "+", label: "Pieces in this portfolio" },
     { value: 3, suffix: "", label: "Industries covered" },
     { value: 3, suffix: " yrs", label: "Social media & e-commerce" },
   ],

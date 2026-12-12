@@ -19,6 +19,8 @@
 //    `blurb`, and fill in its own sub-categories.
 // ─────────────────────────────────────────────────────────────
 
+import { videoEdits } from "./edits";
+
 export type Project = {
   slug: string;              // used in the URL: /work/<slug> — must be unique across the site
   title: string;
@@ -31,6 +33,7 @@ export type Project = {
   link?: { label: string; href: string }; // optional external link (live post, video, site)
   links?: { label: string; href: string }[]; // optional extra links, e.g. GitHub + live site
   stack?: string[];          // optional tools / tech used, shown as tags on the project page
+  video?: { src: string; poster: string; length: string }; // for video edits: mp4 + poster in /public/video
 };
 
 export type Subcategory = {
@@ -53,6 +56,7 @@ export type Category = {
 };
 
 export const categories: Category[] = [
+  videoEdits,
   {
     id: "carousels",
     title: "Carousels",
@@ -267,7 +271,7 @@ export const allProjects: ProjectRef[] = categories.flatMap((c) =>
 );
 export const slideSrc = (p: ProjectRef, n: number) =>
   `/work/${p.category.id}/${p.sub.id}/${p.slug}/${String(n).padStart(2, "0")}.${p.ext ?? "webp"}`;
-export const coverSrc = (p: ProjectRef) => slideSrc(p, 1);
+export const coverSrc = (p: ProjectRef) => p.video?.poster ?? slideSrc(p, 1);
 export const countSlides = (projects: Project[]) => projects.reduce((n, p) => n + p.slides, 0);
 export const countSub = (c: Category, sc: Subcategory) => (c.countBy === "projects" ? sc.projects.length : countSlides(sc.projects));
 export const countCategory = (c: Category) => c.subcategories.reduce((n, sc) => n + countSub(c, sc), 0);
