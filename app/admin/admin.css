@@ -37,11 +37,13 @@
 .panel-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
 .panel-head h2 { font-size: 17px; font-weight: 500; letter-spacing: -.015em; }
 .panel-note { font-family: var(--mono); font-size: 12px; color: var(--dim); }
-.panels { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
+.panels { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 24px; }
+.panels > *, .panel { min-width: 0; }
+.brand { white-space: nowrap; }
 .empty { color: var(--dim); font-size: 14px; padding: 18px 0 10px; }
 
 .chart { position: relative; }
-.chart svg { width: 100%; height: auto; display: block; overflow: visible; }
+.chart svg { display: block; overflow: visible; max-width: 100%; }
 .chart .grid { stroke: var(--line); stroke-width: 1; }
 .chart .axis { stroke: var(--line2); stroke-width: 1; }
 .chart .tick { fill: var(--dim); font-family: var(--mono); font-size: 11px; }
@@ -49,7 +51,7 @@
 .chart svg:hover .bar { opacity: .55; }
 .chart svg:hover .bar.hot { opacity: 1; }
 .chart-empty { height: 260px; }
-.tip { position: absolute; top: -8px; transform: translate(-50%, -100%); pointer-events: none; background: #232325; box-shadow: 0 0 0 1px var(--line2), 0 12px 28px -10px rgba(0,0,0,.8); border-radius: 8px; padding: 9px 12px; font-size: 13px; white-space: nowrap; display: flex; flex-direction: column; gap: 2px; z-index: 5; }
+.tip { position: absolute; top: 0; transform: translate(-50%, 0); pointer-events: none; background: #232325; box-shadow: 0 0 0 1px var(--line2), 0 12px 28px -10px rgba(0,0,0,.8); border-radius: 8px; padding: 9px 12px; font-size: 13px; white-space: nowrap; display: flex; flex-direction: column; gap: 2px; z-index: 5; }
 .tip b { font-weight: 500; }
 .tip span { color: var(--dim); }
 .chart-toggle { display: block; margin: 10px 0 0 auto; font-size: 13px; }
@@ -108,7 +110,12 @@
   .adm-top { padding: 0 16px; }
   .adm-top-r .adm-link:first-of-type { display: none; }
   .adm-main { padding: 24px 16px 60px; }
-  .panels { grid-template-columns: 1fr; }
+  .panels { grid-template-columns: minmax(0, 1fr); }
+  .adm-tag { display: none; }
+  .live { font-size: 13px; }
+  .adm-bar .seg { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; }
+  .adm-bar .seg button { white-space: nowrap; }
+  .tip { white-space: normal; width: 220px; }
   .kpis { grid-template-columns: repeat(2, 1fr); }
   .kpi, .kpi:first-child { padding: 18px 14px 18px 0; }
   .kpi + .kpi { border-left: 0; }

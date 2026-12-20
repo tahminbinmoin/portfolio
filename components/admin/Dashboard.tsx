@@ -358,14 +358,22 @@ function niceMax(v: number) {
 function Columns({ data, metric, bucket }: { data: Point[]; metric: "visitors" | "visits" | "pageviews"; bucket: string }) {
   const [hover, setHover] = useState<number | null>(null);
   const [table, setTable] = useState(false);
-  const W = 1000, H = 260, L = 40, R = 8, T = 12, B = 30;
+  const [box, setBox] = useState<HTMLDivElement | null>(null);
+  const [W, setW] = useState(1000);
+  useEffect(() => {
+    if (!box) return;
+    const ro = new ResizeObserver(([e]) => setW(Math.max(280, Math.round(e.contentRect.width))));
+    ro.observe(box);
+    return () => ro.disconnect();
+  }, [box]);
+  const H = W < 600 ? 220 : 260, L = 34, R = 4, T = 12, B = 28;
   const max = niceMax(Math.max(0, ...data.map((d) => d[metric])));
   const n = Math.max(1, data.length);
   const band = (W - L - R) / n;
   const bw = Math.min(24, band * 0.62);
   const y = (v: number) => T + (H - T - B) * (1 - v / max);
   const ticks = [0, max / 4, max / 2, (3 * max) / 4, max];
-  const every = Math.ceil(n / (n > 40 ? 8 : 12));
+  const every = Math.max(1, Math.ceil(n / Math.max(2, Math.floor((W - L) / 70))));
   const name = metric === "pageviews" ? "Page views" : metric[0].toUpperCase() + metric.slice(1);
   const total = data.reduce((s, d) => s + d[metric], 0);
 
@@ -378,8 +386,8 @@ function Columns({ data, metric, bucket }: { data: Point[]; metric: "visitors" |
   );
 
   return (
-    <div className="chart">
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${name} ${bucket === "hour" ? "by hour" : bucket === "month" ? "by month" : "by day"}: ${total} in total`} onMouseLeave={() => setHover(null)}>
+    <div className="chart" ref={setBox}>
+      <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} role="img" aria-label={`${name} ${bucket === "hour" ? "by hour" : bucket === "month" ? "by month" : "by day"}: ${total} in total`} onMouseLeave={() => setHover(null)}>
         {ticks.map((tv) => (
           <g key={tv}>
             <line x1={L} x2={W - R} y1={y(tv)} y2={y(tv)} className={tv === 0 ? "axis" : "grid"} />
@@ -404,7 +412,7 @@ function Columns({ data, metric, bucket }: { data: Point[]; metric: "visitors" |
         })}
       </svg>
       {hover !== null && data[hover] && (
-        <div className="tip" style={{ left: `${((L + band * hover + band / 2) / W) * 100}%` }}>
+        <div className="tip" style={{ left: `${Math.min(W - 130, Math.max(130, L + band * hover + band / 2))}px` }}>
           <b>{bucketLabel(data[hover].t, bucket, true)}</b>
           <span>{data[hover].visitors} visitors · {data[hover].visits} visits · {data[hover].pageviews} page views</span>
         </div>
