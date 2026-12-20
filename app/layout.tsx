@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Tracker from "@/components/Tracker";
 import localFont from "next/font/local";
 import { site } from "@/content/site";
 import "./globals.css";
@@ -46,7 +47,10 @@ export const viewport: Viewport = { themeColor: "#0E0E0F" };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${sans.variable} ${serif.variable} ${mono.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Tracker />
+      </body>
     </html>
   );
 }
