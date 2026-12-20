@@ -76,6 +76,32 @@ function ago(iso: string) {
   return new Date(iso).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: site.timezone });
 }
 
+/* ───────── CSV download ───────── */
+type Raw = Record<string, string | number | null>;
+const dhaka = (iso: string) => new Date(new Date(iso).getTime() + OFFSET).toISOString().replace("T", " ").slice(0, 19);
+const cell = (v: unknown) => {
+  let t = v === null || v === undefined ? "" : String(v);
+  if (/^[=+\-@]/.test(t)) t = "'" + t; // stop spreadsheet apps treating text as a formula
+  return /[",\n\r]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t;
+};
+async function downloadCsv(token: string, range: RangeId) {
+  const r = rangeOf(range);
+  const d = await rpc<{ pageviews: Raw[]; events: Raw[] }>("m_admin_export", { p_token: token, p_from: r.from, p_to: r.to });
+  const head = ["type", "time_dhaka", "path", "page", "seconds_on_page", "source", "utm_source", "utm_medium", "utm_campaign", "country", "region", "city", "device", "browser", "os", "screen", "language", "action", "action_detail", "visitor_id", "visit_id"];
+  const rows = [
+    ...d.pageviews.map((p) => ({ k: String(p.created_at), v: ["page view", dhaka(String(p.created_at)), p.path, pageName(String(p.path)), p.seconds, p.referrer ?? "Direct", p.utm_source, p.utm_medium, p.utm_campaign, p.country, p.region, p.city, p.device, p.browser, p.os, p.screen, p.lang, "", "", p.visitor_id, p.session_id] })),
+    ...d.events.map((e) => ({ k: String(e.created_at), v: ["action", dhaka(String(e.created_at)), e.path, pageName(String(e.path ?? "")), "", "", "", "", "", "", "", "", "", "", "", "", "", EVENT_NAMES[String(e.name)] ?? e.name, e.label, e.visitor_id, e.session_id] })),
+  ].sort((a, b) => a.k.localeCompare(b.k));
+  const csv = "\ufeff" + [head, ...rows.map((x) => x.v)].map((r) => r.map(cell).join(",")).join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+  a.download = `the-m-studio-analytics_${range}_${dhaka(new Date().toISOString()).slice(0, 10)}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  return rows.length;
+}
+
 /* ───────── page ───────── */
 export default function Dashboard() {
   const [token, setToken] = useState<string | null>(null);
@@ -174,7 +200,19 @@ function Analytics({ token, onSignOut }: { token: string; onSignOut: (callServer
   const [metric, setMetric] = useState<"visitors" | "visits" | "pageviews">("visitors");
   const [notrack, setNotrack] = useState(true);
   const [pwOpen, setPwOpen] = useState(false);
+  const [csvMsg, setCsvMsg] = useState("");
   const r = useMemo(() => rangeOf(range), [range]);
+  const onCsv = async () => {
+    setCsvMsg("Preparing…");
+    try {
+      const n = await downloadCsv(token, range);
+      setCsvMsg(n ? `Downloaded ${fmtN(n)} rows` : "Nothing to download in this period yet");
+    } catch (x) {
+      if ((x as Error).message === "not_signed_in") return onSignOut(false);
+      setCsvMsg("Download failed. Try again.");
+    }
+    setTimeout(() => setCsvMsg(""), 5000);
+  };
 
   useEffect(() => { try { setNotrack(localStorage.getItem("m_notrack") === "1"); } catch { /* ignore */ } }, []);
 
@@ -235,10 +273,13 @@ function Analytics({ token, onSignOut }: { token: string; onSignOut: (callServer
       <main className="adm-main">
         <div className="adm-bar">
           <h1>{RANGES.find((x) => x.id === range)?.label === "Today" ? "Today" : `Last ${RANGES.find((x) => x.id === range)?.label}`}</h1>
+          <div className="adm-bar-r">
+          <button className="btn btn-line csv-btn" onClick={onCsv} title="Every page view and action in this period, as a spreadsheet file">{csvMsg || "Download CSV"}</button>
           <div className="seg" role="tablist" aria-label="Date range">
             {RANGES.map((x) => (
               <button key={x.id} role="tab" aria-selected={x.id === range} className={x.id === range ? "on" : ""} onClick={() => setRange(x.id)}>{x.label}</button>
             ))}
+          </div>
           </div>
         </div>
         {err && <p className="adm-err">{err}</p>}

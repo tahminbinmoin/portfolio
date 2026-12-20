@@ -12,6 +12,8 @@
 
 .adm-main { max-width: 1320px; margin: 0 auto; padding: 36px 32px 80px; }
 .adm-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.adm-bar-r { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.csv-btn { padding: 10px 18px; font-size: 14px; }
 .adm-bar h1 { font-size: clamp(30px, 3.6vw, 48px); font-weight: 600; letter-spacing: -.04em; line-height: 1; }
 .adm-err { margin-top: 16px; color: #F0A35E; font-size: 14px; }
 
@@ -112,6 +114,8 @@
   .adm-main { padding: 24px 16px 60px; }
   .panels { grid-template-columns: minmax(0, 1fr); }
   .adm-tag { display: none; }
+  .adm-bar-r { width: 100%; flex-direction: column-reverse; align-items: stretch; }
+  .csv-btn { justify-content: center; }
   .live { font-size: 13px; }
   .adm-bar .seg { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; }
   .adm-bar .seg button { white-space: nowrap; }
