@@ -57,6 +57,7 @@ export default function Work() {
               <Image src={coverSrc(p)} alt={p.title} fill sizes={p.video ? "(max-width: 700px) 46vw, (max-width: 1100px) 23vw, 240px" : "(max-width: 700px) 92vw, (max-width: 1100px) 45vw, 300px"} />
               {p.video && <video src={p.video.src} muted loop playsInline preload="none" aria-hidden tabIndex={-1} />}
               {p.video && <span className="card-len"><span aria-hidden>▶</span> {p.video.length}</span>}
+              {p.demo && <span className="card-len card-demo"><span aria-hidden>▶</span> Demo {p.demo.length}</span>}
             </div>
             <div className="card-body">
               <h3>{p.title}</h3>

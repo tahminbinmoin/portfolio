@@ -52,6 +52,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               {p.links?.map((l, k) => (
                 <a key={l.href} className={k === 0 ? "btn" : "btn btn-line"} href={l.href} target="_blank" rel="noreferrer">{l.label} ↗</a>
               ))}
+              {p.demo && <a className="btn btn-line" href="#demo">Watch the demo ({p.demo.length}) ↓</a>}
               {p.sub.pdf && <a className="btn btn-line" href={p.sub.pdf} target="_blank" rel="noreferrer">Download the full {p.sub.title.toLowerCase()} PDF ↗</a>}
             </div>
           </div>
@@ -66,6 +67,13 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <div><span className="label">{p.category.subLabelSingular ?? "Sub-category"}</span><b>{p.sub.short}</b></div>
           </div>
         </div>
+
+        {p.demo && (
+          <div className="demo-player" id="demo">
+            <video src={p.demo.src} poster={p.demo.poster} controls playsInline preload="metadata" aria-label={`${p.title}: demo video`} />
+            <span className="label">Demo · {p.demo.length}</span>
+          </div>
+        )}
 
         {p.video ? (
           <div className="vplayer">

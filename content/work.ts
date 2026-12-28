@@ -34,6 +34,7 @@ export type Project = {
   links?: { label: string; href: string }[]; // optional extra links, e.g. GitHub + live site
   stack?: string[];          // optional tools / tech used, shown as tags on the project page
   video?: { src: string; poster: string; length: string }; // for video edits: mp4 + poster in /public/video
+  demo?: { src: string; poster: string; length: string };  // optional landscape demo video shown above the slides
 };
 
 export type Subcategory = {
@@ -183,7 +184,7 @@ export const categories: Category[] = [
   {
     id: "vibe-coded-projects",
     title: "Vibe Coded Projects",
-    blurb: "Apps I've designed and built with Claude, from the first idea to published code on GitHub.",
+    blurb: "Apps I've designed and built with Claude, from the first idea to a finished, published product.",
     subLabel: "Types",
     subLabelSingular: "Type",
     countBy: "projects",
@@ -242,20 +243,24 @@ export const categories: Category[] = [
           {
             slug: "berth",
             title: "Berth: a Mac-style dock for Windows 11",
-            type: "Desktop app · open source",
+            type: "Desktop app · Windows 11",
             summary:
-              "A lightweight, free and open-source dock that adds a centred row of app icons to Windows 11, with hover magnification, dots under running apps and live window previews. It runs next to the taskbar or can tuck it away.",
+              "A Mac-style dock, menu bar and Dynamic Island for Windows 11. It can take over from the taskbar completely, with a Control Center for everything the taskbar did, and you can undo it all by quitting the app. Sold on SupportKori.",
             slides: 3,
             notes: [
-              "Pin apps from Start, drag to reorder, drop files on the dock or the Recycle Bin",
-              "Optional Mac-style menu bar and minimize animations",
-              "A dashboard to customise everything, plus one-click updates",
-              "A single ~1 MB program, offline unless you check for updates",
+              "Dock: magnification, dots under running apps and live previews of every window. Drag icons off to remove them, drop files on the Recycle Bin to delete them",
+              "Menu bar: app menus, Quick Settings and the clock. It hides until you point at the top of the screen",
+              "Dynamic Island: what's playing with artwork and controls, including scrubbing and hold-to-seek, plus volume, charging, low-battery and app alerts",
+              "Remove the Windows taskbar: click the clock for a Control Center with Start, Search, Task view, Widgets, Quick Settings, notifications, tray apps, a calendar, volume and power",
+              "Genie animations: windows minimize into the dock and spring back out, smooth at your screen's refresh rate",
+              "Steps aside for full screen: the menu bar, island and dock hide during videos, games and presentations",
+              "Make it yours: icon size, theme, opacity and position change instantly, with one-click setup and undo",
+              "No admin rights, no changes to Windows system files, no account, ads or tracking, and one-click updates",
             ],
-            stack: ["Rust", "Win32", "Open source"],
+            stack: ["Rust", "Win32", "Windows 11"],
+            demo: { src: "/video/berth-demo.mp4", poster: "/video/berth-demo.webp", length: "1:20" },
             links: [
-              { label: "Download", href: "https://www.supportkori.com/tahmin/extras/berth-mac-style-dock-menu-bar-for-windows-11-ilzb" },
-              { label: "Code on GitHub", href: "https://github.com/tahminbinmoin/berth" },
+              { label: "Get it on SupportKori", href: "https://www.supportkori.com/tahmin/extras/berth-mac-style-dock-menu-bar-for-windows-11-ilzb" },
             ],
           },
         ],

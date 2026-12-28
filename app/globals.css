@@ -140,6 +140,7 @@ section.work, section.services, section.about, section.faq { padding-top: 140px;
 .card:hover .card-media video { opacity: 1; }
 .card-len { position: absolute; left: 10px; bottom: 10px; font-family: var(--mono); font-size: 11px; color: var(--text); background: rgba(14,14,15,.72); padding: 3px 8px; border-radius: 999px; backdrop-filter: blur(6px); }
 .card-len span { color: var(--accent); margin-right: 2px; }
+.card-len.card-demo { left: auto; bottom: auto; right: 10px; top: 10px; }
 .grid-video { grid-template-columns: repeat(5, 1fr); gap: 40px 20px; }
 .card-body { margin-top: 14px; }
 .card-body h3 { font-size: 16px; font-weight: 500; line-height: 1.3; letter-spacing: -.01em; transition: color .2s; }
@@ -235,6 +236,10 @@ details[open] .plus::after { transform: rotate(0); }
 .scrub button.on { background: var(--text); }
 .vcount { font-family: var(--mono); font-size: 12px; color: var(--dim); }
 
+.demo-player { max-width: 1100px; margin: 88px auto 0; }
+.demo-player video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; background: #000; outline: 1px solid var(--line); }
+.demo-player .label { display: block; text-align: center; margin-top: 12px; }
+.demo-player + .viewer { margin-top: 72px; }
 .vplayer { max-width: 400px; margin: 88px auto 0; }
 .vplayer video { display: block; width: 100%; aspect-ratio: 9 / 16; border-radius: 10px; background: #000; outline: 1px solid var(--line); }
 
