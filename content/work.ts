@@ -254,7 +254,7 @@ export const categories: Category[] = [
             ],
             stack: ["Rust", "Win32", "Open source"],
             links: [
-              { label: "Download", href: "https://github.com/tahminbinmoin/berth/releases/latest" },
+              { label: "Download", href: "https://www.supportkori.com/tahmin/extras/berth-mac-style-dock-menu-bar-for-windows-11-ilzb" },
               { label: "Code on GitHub", href: "https://github.com/tahminbinmoin/berth" },
             ],
           },
