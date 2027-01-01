@@ -28,7 +28,7 @@ export const site = {
   status: "Open to internships & freelance",
 
   // Optional: put a photo in /public (e.g. /me.jpg) and set it here to show it in About
-  photo: "",
+  photo: "/me.webp",
 
   // Contact — fill these in; empty ones are hidden
   email: "tbmoin6500@gmail.com",

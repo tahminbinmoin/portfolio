@@ -1,6 +1,9 @@
 import { site } from "@/content/site";
 import { allProjects, slideSrc } from "@/content/work";
 import Orbit from "./Orbit";
+import IdBadge from "./IdBadge";
+import Typewriter from "./Typewriter";
+import { Chevron, Mail } from "./Icons";
 
 const FEATURED_EDITS = [
   "edit-zero-to-150k",
@@ -33,39 +36,32 @@ export default function Hero() {
 
   return (
     <section className="hero" id="top">
-      <div className="wrap">
-        <div className="hero-meta">
-          <span className="hero-follow">
-            Follow
-            {follow.map((f) => <a key={f.label} href={f.href} target="_blank" rel="noreferrer">{f.label} ↗</a>)}
-          </span>
-        </div>
-
-        <h1 className="hero-title">{h.welcome}<br />{h.name}</h1>
-
-        <div className="hero-grid">
+      <div className="wrap hero-grid">
+        <div className="hero-copy">
+          <span className="tag"><i className="dot live" />{h.welcome}</span>
+          <h1 className="hero-title"><Typewriter text={h.name} /></h1>
           <p className="hero-q">
-            {h.questionBefore}
-            <span className="scribble">
-              <em>{h.highlight}</em>
-              <svg viewBox="0 0 200 22" preserveAspectRatio="none" aria-hidden>
-                <path d="M3 15c34-7 71-10 107-9 30 1 57 3 87 1M18 19c40-4 92-5 150-2" />
-              </svg>
-            </span>
-            {h.questionAfter}
+            {h.questionBefore}<em>{h.highlight}</em>{h.questionAfter}
           </p>
-          <div className="hero-side">
-            <p>{h.line1}</p>
-            <p className="dim">{h.line2}</p>
-            <div className="hero-cta">
-              {site.email && <a className="btn" href={`mailto:${site.email}`}>Knock me</a>}
-              <a className="link-arrow" href="#work">See the work <span aria-hidden>↓</span></a>
-            </div>
+          <p className="hero-lead">{h.line1}</p>
+          <p className="hero-sub">{h.line2}</p>
+          <div className="hero-cta">
+            <a className="pill-btn light" href="#work">See the work <span className="pill-ic"><Chevron size={12} /></span></a>
+            {site.email && <a className="pill-btn dark" href={`mailto:${site.email}`}>Knock me <span className="pill-ic"><Mail size={13} /></span></a>}
           </div>
+          {follow.length > 0 && (
+            <div className="hero-follow">
+              <span>Follow</span>
+              {follow.map((f) => <a key={f.label} href={f.href} target="_blank" rel="noreferrer">{f.label} ↗</a>)}
+            </div>
+          )}
         </div>
+        <IdBadge />
       </div>
 
-      <Orbit items={items} />
+      <div className="showcase">
+        <Orbit items={items} />
+      </div>
     </section>
   );
 }

@@ -1,50 +1,58 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { site } from "@/content/site";
+import { usePathname } from "next/navigation";
+import { Chevron } from "./Icons";
 
 const items = [
-  { href: "/#work", label: "Work" },
-  { href: "/#services", label: "Services" },
-  { href: "/#about", label: "About" },
-  { href: "/#faq", label: "FAQ" },
-  { href: "/#contact", label: "Contact" },
+  { id: "top", label: "Home" },
+  { id: "about", label: "About" },
+  { id: "services", label: "Services" },
+  { id: "work", label: "Work" },
+  { id: "experience", label: "Experience" },
+  { id: "faq", label: "FAQ" },
+  { id: "contact", label: "Contact" },
 ];
 
-function useClock(tz: string) {
-  const [t, setT] = useState("--:--");
-  useEffect(() => {
-    const f = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: tz });
-    const tick = () => setT(f.format(new Date()));
-    tick();
-    const id = setInterval(tick, 15000);
-    return () => clearInterval(id);
-  }, [tz]);
-  return t;
-}
-
 export default function Nav() {
-  const time = useClock(site.timezone);
+  const path = usePathname();
+  const home = path === "/";
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState("top");
+
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 8);
     on();
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, []);
+
+  // highlight the section in view
+  useEffect(() => {
+    if (!home) return;
+    const els = items.map((i) => document.getElementById(i.id)).filter(Boolean) as HTMLElement[];
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) setActive(e.target.id); });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [home]);
+
   return (
     <header className={`nav ${scrolled ? "scrolled" : ""} ${open ? "open" : ""}`}>
       <div className="nav-inner">
-        <Link href="/" className="brand" onClick={() => setOpen(false)}>The M Studio</Link>
+        <Link href="/" className="brand" onClick={() => setOpen(false)}>
+          <span className="brand-mark" aria-hidden>M</span>
+          <span>The M Studio</span>
+        </Link>
         <nav className="nav-links">
           {items.map((i) => (
-            <a key={i.href} href={i.href} onClick={() => setOpen(false)}>{i.label}</a>
+            <a key={i.id} href={i.id === "top" ? "/#top" : `/#${i.id}`} className={home && active === i.id ? "on" : ""} onClick={() => setOpen(false)}>{i.label}</a>
           ))}
         </nav>
         <div className="nav-right">
-          <span className="clock" title={`Local time in ${site.location}`}>Dhaka {time}</span>
-          <a href="/#contact" className="nav-cta">Let&apos;s work <span aria-hidden>↗</span></a>
+          <a href="/#contact" className="pill-btn dark sm">Let&apos;s work <span className="pill-ic"><Chevron size={12} /></span></a>
           <button className="menu" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}><span /><span /></button>
         </div>
       </div>
