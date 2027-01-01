@@ -1,13 +1,16 @@
 import { site } from "@/content/site";
 import SecHead from "./SecHead";
 import Stats from "./Stats";
-import { serviceIcons, Plus, Chevron, Pin, ArrowUpRight, Briefcase, Sparkle, Help, Mail, User } from "./Icons";
+import { Palette, Film, Megaphone, Bag, Search, Plus, Chevron, Pin, ArrowUpRight, Sparkle, Help, Mail, User } from "./Icons";
 
 const socials = () => [
   site.links.linkedin && { label: "LinkedIn", href: site.links.linkedin },
   site.links.github && { label: "GitHub", href: site.links.github },
   site.links.instagram && { label: "Instagram", href: site.links.instagram },
 ].filter(Boolean) as { label: string; href: string }[];
+
+const iconFor = (t: string) =>
+  /video/i.test(t) ? Film : /social|content/i.test(t) ? Megaphone : /commerce|operation/i.test(t) ? Bag : /research|outreach/i.test(t) ? Search : Palette;
 
 /* ───────── About ───────── */
 export function About() {
@@ -42,7 +45,7 @@ export function Services() {
           text="The work I can take off your plate, from the first sketch to the posted file." />
         <div className="svc-grid">
           {site.services.map((s, i) => {
-            const Ic = serviceIcons[i % serviceIcons.length];
+            const Ic = iconFor(s.title);
             return (
               <article key={s.title} className="svc-card">
                 <div className="svc-top"><span className="icon-box"><Ic /></span><span className="svc-no">#{String(i + 1).padStart(2, "0")}</span></div>
@@ -58,28 +61,6 @@ export function Services() {
             <p>Tell me what your team needs. If I can&apos;t do it yet, I&apos;ll learn fast or point you to someone who can.</p>
             <a className="pill-btn light sm" href="#contact">Let&apos;s talk <span className="pill-ic"><Chevron size={12} /></span></a>
           </article>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ───────── Experience ───────── */
-export function Experience() {
-  const list = site.about.experience;
-  return (
-    <section className="sec" id="experience">
-      <div className="wrap">
-        <SecHead tag="Experience" icon={<Briefcase size={12} />} title="Work" accent="history."
-          text="Where I've worked, and what I did there." stat={String(list.length).padStart(2, "0")} statLabel={list.length === 1 ? "Role" : "Roles"} />
-        <div className="exp-grid">
-          {list.map((e, i) => (
-            <article key={e.role + e.org} className="exp-card">
-              <div className="exp-top"><span>{String(i + 1).padStart(2, "0")} <i className="dot" /></span><span className="exp-period">{e.period}</span></div>
-              <h3>{e.org}</h3>
-              <p>{e.role}</p>
-            </article>
-          ))}
         </div>
       </div>
     </section>

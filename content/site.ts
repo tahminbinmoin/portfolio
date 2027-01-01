@@ -48,11 +48,6 @@ export const site = {
 
   services: [
     {
-      title: "Brand & Graphic Design",
-      text: "Logos, identities, social graphics and carousels that look like one brand everywhere.",
-      tags: ["Logos", "Carousels", "Brand Systems"],
-    },
-    {
       title: "Video Editing",
       text: "Hook-first Shorts, Reels and TikToks cut from raw talking-head footage, with motion graphics, captions, music, sound design and a clean finish.",
       tags: ["Shorts & Reels", "Motion Graphics", "Sound Design", "Colour"],
