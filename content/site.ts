@@ -41,8 +41,8 @@ export const site = {
 
   stats: [
     { value: 130, suffix: "+", label: "Pieces in this portfolio" },
-    { value: 58, suffix: "", label: "Short-form video edits" },
-    { value: 8, suffix: "", label: "Industries covered" },
+    { value: 59, suffix: "", label: "Short-form video edits" },
+    { value: 9, suffix: "", label: "Industries covered" },
     { value: 3, suffix: " yrs", label: "Social media & e-commerce" },
   ],
 

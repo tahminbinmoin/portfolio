@@ -638,5 +638,23 @@ export const videoEdits: Category = {
         },
       ],
     },
+    {
+      id: "events",
+      title: "Events & Motorsport",
+      short: "Events",
+      blurb: "Event footage turned into a story: researched facts, race graphics, natural sound and an original soundtrack.",
+      projects: [
+        {
+          slug: "edit-a2rl-driverless-race",
+          title: "The race with no drivers: A2RL Abu Dhabi",
+          type: "Event reel",
+          summary: "The A2RL Season 2 final at Yas Marina Circuit, cut from 50+ phone clips into one story: Human vs AI, six driverless cars, a lead change, a crash and the fireworks.",
+          slides: 1,
+          notes: ["Opens on a freeze-frame of the empty cockpit, then introduces the grid car by car", "On-screen facts and lap times researched from race reports", "Real engine sound, original music cut to the beat, and a fade to black"],
+          stack: ["Motion graphics", "Captions", "Sound design", "Colour"],
+          video: { src: "/video/edit-a2rl-driverless-race.mp4", poster: "/video/edit-a2rl-driverless-race.webp", length: "0:53" },
+        },
+      ],
+    },
   ],
 };
